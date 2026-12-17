@@ -16,6 +16,10 @@ def simulation_args(package):
         raise ValueError("Paquete fuera del catálogo")
     return ["/usr/bin/apt-get","-s","--no-remove","install",package]
 
+def plan_args(package):
+    simulation_args(package)
+    return [sys.executable,str(Path(__file__).with_name("store-install-plan.py")),package]
+
 class Center(Gtk.Window):
     def __init__(self):
         super().__init__(title="FP360 Store")
@@ -92,7 +96,7 @@ class Center(Gtk.Window):
         if it is None:
             self.status.set_text("Seleccione un paquete.")
             return
-        self.start(simulation_args(model[it][0]),"simulation")
+        self.start(plan_args(model[it][0]),"plan")
     def start(self,args,kind):
         self.generation+=1
         g=self.generation
@@ -123,6 +127,15 @@ class Center(Gtk.Window):
                 for e in data["entries"]:
                     self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])
                 self.status.set_text("Catálogo local consultado.")
+            elif kind=="plan" and out:
+                data=json.loads(out)
+                if data.get("schema")!="fp360.install-plan.v1" or data.get("applied") is not False:
+                    raise ValueError("Informe de simulación inválido")
+                lines=["Plan de instalación: "+data["package"],"Resultado: "+("Viable en simulación" if data["simulation_ok"] and proc.get_successful() else "No viable"),"No se ha instalado ningún paquete.","Operaciones previstas:"]
+                lines.extend(c["action"]+" "+c["package"]+" "+c["detail"] for c in data["changes"])
+                lines.extend(["","Salida APT:",data["output"],data["errors"]])
+                self.output.get_buffer().set_text("\n".join(lines))
+                self.status.set_text("Plan consultado. Instalación real no habilitada.")
             else:
                 self.output.get_buffer().set_text((out or "")+"\n"+(err or ""))
                 self.status.set_text("Simulación completada; no garantiza instalación." if ok and proc.get_successful() else "Consulta fallida o interrumpida.")

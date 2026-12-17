@@ -5,6 +5,8 @@ from gi.repository import GLib
 s=importlib.util.spec_from_file_location("center",Path(os.environ.get("FP360_SOFTWARE_SCRIPT",str(Path(__file__).resolve().parents[1]/"tools/software-center.py"))))
 m=importlib.util.module_from_spec(s)
 s.loader.exec_module(m)
+assert m.plan_args("gimp")[-2].endswith("store-install-plan.py")
+assert m.plan_args("gimp")[-1]=="gimp"
 assert m.simulation_args("gimp")==["/usr/bin/apt-get","-s","--no-remove","install","gimp"]
 try:
     m.simulation_args("--allow-unauthenticated")
