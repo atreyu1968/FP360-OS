@@ -1,0 +1,2 @@
+# Contrato de solicitud no confiable
+Solo schema, package y plan_digest. No acepta UID, comandos, rutas, opciones APT ni permisos del cliente. El futuro servicio privilegiado debe obtener identidad del transporte, autorizar con polkit, releer política raíz, recalcular preflight y comparar digest, resolver carrera entre revisión y ejecución y comprobar todas las dependencias y orígenes. El contrato no es autorización ni servicio ejecutor. No habilita instalación.

@@ -1,0 +1,13 @@
+name: Store installation request checks
+on:
+  push:
+    paths:
+      - tools/store-request.py
+      - quality/test_store_request.py
+      - .github/workflows/store-request.yml
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_request.py
