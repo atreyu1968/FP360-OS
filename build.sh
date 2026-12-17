@@ -24,6 +24,10 @@ lb config --mode debian --distribution trixie --architecture amd64 \
   --iso-volume "FP360_OS_0_1" --firmware-chroot true --firmware-binary true
 cp -a "$root/live/config/." config/
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
+# Build the native tools from the same checked-out source as the ISO.
+bash "$root/packaging/build-tools.sh" 0.1.0~alpha1
+mkdir -p config/packages.chroot
+install -m 644 "$root/packages/fp360-tools_0.1.0~alpha1_all.deb" config/packages.chroot/
 lb build 2>&1 | tee "$root/dist/build-$profile.log"
 shopt -s nullglob
 images=(*.iso)
@@ -32,6 +36,8 @@ name="FP360-OS-$version-$profile-amd64"
 cp "${images[0]}" "$root/dist/$name.iso"
 manifests=(*.packages)
 if (( ${#manifests[@]} )); then cp "${manifests[0]}" "$root/dist/$name.packages"; fi
+# Verify installed package in the actual chroot database before publishing.
+dpkg-query --admindir="$work/chroot/var/lib/dpkg" -W -f='${Status}\n' fp360-tools | grep -Fx 'install ok installed'
 cd "$root/dist"
 sha256sum "$name.iso" > "$name.sha256"
 sha256sum -c "$name.sha256"

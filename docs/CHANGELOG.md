@@ -31,3 +31,8 @@
 
 ## 0.1.0-alpha.1
 - Debian 13, XFCE, perfiles Lite/Education/Studio y workflow inicial.
+
+## 0.1.0-alpha.6
+- Integración de fp360-tools mediante packages.chroot y dependencias explícitas.
+- Comprobación del estado instalado en la base dpkg del chroot antes de publicar la ISO.
+- La validación de Alpha.5 sigue pendiente; Alpha.6 no certifica instalación en disco ni arranque gráfico.

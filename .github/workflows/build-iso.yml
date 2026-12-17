@@ -2,7 +2,7 @@ name: Build FP360 OS Alpha
 on:
   push:
     branches: [main]
-    paths: ['build.sh', 'live/**', 'profiles/**', 'VERSION', 'tests/**', '.github/workflows/build-iso.yml']
+    paths: ['build.sh', 'live/**', 'profiles/**', 'VERSION', 'tests/**', 'tools/**', 'packaging/build-tools.sh', '.github/workflows/build-iso.yml']
   workflow_dispatch:
     inputs:
       profile:
