@@ -1,0 +1,2 @@
+# Motor Editorial FP360: admisión piloto
+Rama fp360-linux-pilot, commit 8067ab4f7cac4e1e00bd90c5f063eb2a517f4bae. CI 50146665073 success, artefacto 17160365356 (ZIP 22484932 bytes), expira 2027-03-17. SHA256 ZIP ea7ac4748214aa312342f6d6639d07199aa2e074a4ce503c75c2223715eb70b1. No equivale al hash DEB. Pendiente inspección, instalación en VM, ejecución normal, persistencia, exportación y rendimiento. No publicar en repositorio APT hasta validación y autorización de distribución.
