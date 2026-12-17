@@ -1,0 +1,2 @@
+# Navegador predeterminado
+Laboratorio Debian 13 Chrome: ejecución 50183479030 exitosa. browser-default.py chrome consulta y prepara el cambio; añadir --apply para modificar la preferencia del usuario normal mediante xdg-settings. firefox --apply permite volver a Firefox si está instalado. No modifica preferencias de otros usuarios. Pruebas simuladas; pendiente sesión XFCE real, asociaciones HTTP/HTTPS y lanzador exo-open. No certifica sandbox ni rendimiento.
