@@ -1,0 +1,2 @@
+# Catálogo de software
+Primera capa de datos, solo lectura. Lista curada de paquetes Debian y fp360-tools. Consulta dpkg-query y apt-cache policy sin shell ni actualización de índices. Candidato local no garantiza descarga, firma válida, dependencias resolubles ni compatibilidad. Índices pueden estar obsoletos. No incluye Craft ni otras aplicaciones FP360 sin paquetes verificados. No instala ni elimina software. Pendiente interfaz GTK, simulación de transacciones y autorización administrativa. No integrado en DEB ni ISO.

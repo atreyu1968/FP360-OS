@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Offline catalog based on local dpkg and APT metadata; no installation."""
+import json
+import os
+import subprocess
+CATALOG=[
+("libreoffice-writer","Procesador de textos","Ofimática"),
+("libreoffice-calc","Hoja de cálculo","Ofimática"),
+("libreoffice-impress","Presentaciones","Ofimática"),
+("evince","Visor PDF","Ofimática"),
+("firefox-esr","Navegador","Internet"),
+("gimp","Edición de imágenes","Multimedia"),
+("inkscape","Diseño vectorial","Multimedia"),
+("audacity","Edición de audio","Multimedia"),
+("obs-studio","Grabación y emisión","Multimedia"),
+("geany","Editor de código","Desarrollo"),
+("fp360-tools","Herramientas FP360","Sistema"),
+]
+def query(args):
+    try:
+        p=subprocess.run(args,capture_output=True,text=True,timeout=10,env={**os.environ,"LC_ALL":"C"},check=False)
+        return p.returncode,p.stdout
+    except (OSError,subprocess.TimeoutExpired):
+        return None,""
+def inspect(package,runner=query):
+    rc,out=runner(["dpkg-query","-W","-f=${Status}\\n${Version}\\n",package])
+    lines=out.splitlines()
+    installed=lines[1] if rc==0 and len(lines)>1 and lines[0]=="install ok installed" else None
+    rc,out=runner(["apt-cache","policy",package])
+    candidate=None
+    for line in out.splitlines():
+        if line.strip().startswith("Candidate:"):
+            value=line.split(":",1)[1].strip()
+            candidate=value if value!="(none)" else None
+    return {"installed_version":installed,"candidate_version":candidate,"status":"installed" if installed else "candidate" if candidate else "unknown" if rc is None or rc!=0 else "not-in-local-index"}
+def collect(runner=query):
+    return {"schema":"fp360.software-catalog.v1","source":"local-apt-cache","entries":[{"package":p,"name":n,"category":c,**inspect(p,runner)} for p,n,c in CATALOG],"applied":False}
+if __name__=="__main__":
+    print(json.dumps(collect(),ensure_ascii=False,indent=2))
