@@ -1,2 +1,2 @@
-# Vista previa de transacción
-Genera un plan APT nuevo, valida identidad y esquema, rechaza operaciones distintas de Inst/Conf y calcula SHA256 del paquete y cambios. El digest identifica la vista previa, no es firma ni garantía de equivalencia con PackageKit. No instala ni autoriza. Pendiente integración gráfica y comprobación de equivalencia con transacción real. Pruebas unitarias y Debian desechable sin cambios de inventario.
+# Vista previa de transacción 0.11
+CI 50162029377 superada. GTK incorpora Revisar instalación, muestra paquete, viabilidad, cambios y digest. No autoriza ni instala. Incluido en paquete alpha7 y comando fp360-store-preview. Pendiente prueba específica del botón y paquete. El digest no garantiza equivalencia con PackageKit. Alpha8 ISO compilada, arranque pendiente.

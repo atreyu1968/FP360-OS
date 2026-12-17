@@ -67,6 +67,9 @@ class Center(Gtk.Window):
         simulate=Gtk.Button(label="Simular instalación")
         simulate.connect("clicked",self.simulate)
         buttons.pack_start(simulate,False,False,0)
+        self.preview_button=Gtk.Button(label="Revisar instalación")
+        self.preview_button.connect("clicked",self.preview)
+        buttons.pack_start(self.preview_button,False,False,0)
         self.authorization=Gtk.Button(label="Consultar permisos")
         self.authorization.connect("clicked",lambda *_:self.start([sys.executable,str(Path(__file__).with_name("store-authorization.py"))],"authorization"))
         buttons.pack_start(self.authorization,False,False,0)
@@ -100,6 +103,14 @@ class Center(Gtk.Window):
             self.status.set_text("Seleccione un paquete.")
             return
         self.start(plan_args(model[it][0]),"plan")
+    def preview(self,*args):
+        model,it=self.tree.get_selection().get_selected()
+        if it is None:
+            self.status.set_text("Seleccione un paquete.")
+            return
+        package=model[it][0]
+        simulation_args(package)
+        self.start([sys.executable,str(Path(__file__).with_name("store-transaction-preview.py")),package],"preview")
     def start(self,args,kind):
         self.generation+=1
         g=self.generation
@@ -130,6 +141,16 @@ class Center(Gtk.Window):
                 for e in data["entries"]:
                     self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])
                 self.status.set_text("Catálogo local consultado.")
+            elif kind=="preview":
+                data=json.loads(out)
+                if data.get("schema")!="fp360.transaction-preview.v1" or data.get("applied") is not False or data.get("installation_enabled") is not False:
+                    raise ValueError("Vista previa inválida")
+                viable=proc.get_successful() and data.get("viable") is True
+                lines=["Revisión de instalación: "+data["package"],"Viable" if viable else "No viable","Huella del plan: "+data["plan_digest"]]
+                lines.extend(c["action"]+" "+c["package"]+" "+c["detail"] for c in data["changes"])
+                lines.append("No se ha instalado ningún paquete. Instalación real no habilitada.")
+                self.output.get_buffer().set_text("\n".join(lines))
+                self.status.set_text("Vista previa consultada. Instalación real no habilitada.")
             elif kind=="authorization":
                 data=json.loads(out)
                 if not ok or not proc.get_successful() or data.get("schema")!="fp360.store-authorization.v1" or data.get("applied") is not False or data.get("installation_enabled") is not False:
