@@ -1,0 +1,18 @@
+name: Welcome integration checks
+on:
+  push:
+    branches: [main]
+    paths: ['tools/welcome.py','tools/system-center.py','quality/test_welcome_link.py','.github/workflows/welcome-link.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-3.0 xvfb xauth
+      - run: xvfb-run -a /usr/bin/python3 -m unittest discover -s quality -p test_welcome_link.py -v

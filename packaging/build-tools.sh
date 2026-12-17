@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-version="${1:-0.1.0~alpha2}"
+version="${1:-0.1.0~alpha3}"
 [[ "$version" =~ ^[0-9][0-9A-Za-z.+~:-]*$ ]] || exit 2
 dpkg --validate-version "$version"
 out="$PWD/packages"

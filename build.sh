@@ -25,9 +25,9 @@ lb config --mode debian --distribution trixie --architecture amd64 \
 cp -a "$root/live/config/." config/
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
 # Build the native tools from the same checked-out source as the ISO.
-bash "$root/packaging/build-tools.sh" 0.1.0~alpha2
+bash "$root/packaging/build-tools.sh" 0.1.0~alpha3
 mkdir -p config/packages.chroot
-install -m 644 "$root/packages/fp360-tools_0.1.0~alpha2_all.deb" config/packages.chroot/
+install -m 644 "$root/packages/fp360-tools_0.1.0~alpha3_all.deb" config/packages.chroot/
 lb build 2>&1 | tee "$root/dist/build-$profile.log"
 shopt -s nullglob
 images=(*.iso)

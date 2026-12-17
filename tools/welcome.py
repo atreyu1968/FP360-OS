@@ -14,7 +14,7 @@ class Welcome(Gtk.Window):
         super().__init__(title="Centro de Bienvenida FP360")
         self.set_default_size(700, 500)
         self.set_border_width(24)
-        self.connect("destroy", Gtk.main_quit)
+        self.connect("destroy", self.close_window)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         self.add(box)
         title = Gtk.Label()
@@ -31,6 +31,10 @@ class Welcome(Gtk.Window):
         self.diagnostic = Gtk.Button(label="Diagnosticar este equipo")
         self.diagnostic.connect("clicked", self.diagnose)
         box.pack_start(self.diagnostic, False, False, 0)
+        self.center_button = Gtk.Button(label="Centro de administración y rendimiento")
+        self.center_button.connect("clicked", self.open_center)
+        self.center_button.set_sensitive(Path(__file__).with_name("system-center.py").is_file())
+        box.pack_start(self.center_button, False, False, 0)
         for label, command in [("Explorador de archivos", "thunar"), ("Configuración del escritorio", "xfce4-settings-manager"), ("Navegador web", "firefox-esr"), ("Procesador de textos", "lowriter"), ("Hoja de cálculo", "localc")]:
             button = Gtk.Button(label=label)
             executable = shutil.which(command)
@@ -44,6 +48,19 @@ class Welcome(Gtk.Window):
         note.set_line_wrap(True)
         note.set_xalign(0)
         box.pack_start(note, False, False, 0)
+
+    def close_window(self,*args):
+        process=getattr(self,"process",None)
+        if process is not None and process.poll() is None:
+            process.terminate()
+        if Gtk.main_level():
+            Gtk.main_quit()
+
+    def open_center(self,button):
+        try:
+            subprocess.Popen([sys.executable,str(Path(__file__).with_name("system-center.py"))],start_new_session=True)
+        except OSError as exc:
+            self.status.set_text("No se pudo abrir System Center: "+str(exc))
 
     def launch(self, button, executable):
         try:
