@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-version="${1:-0.1.0~alpha7}"
+version="${1:-0.1.0~alpha8}"
 [[ "$version" =~ ^[0-9][0-9A-Za-z.+~:-]*$ ]] || exit 2
 dpkg --validate-version "$version"
 out="$PWD/packages"
@@ -9,7 +9,7 @@ mkdir -p "$out"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 install -d "$stage/DEBIAN" "$stage/usr/share/fp360-tools" "$stage/usr/bin" "$stage/usr/share/applications"
-install -m 644 tools/hardware-report.py tools/welcome.py tools/system-center.py tools/optimizer.py tools/performance-monitor.py tools/memory-plan.py tools/storage-plan.py tools/startup-plan.py tools/power-plan.py tools/software-center.py tools/software-catalog.py tools/store-install-plan.py tools/store-authorization.py tools/store-transaction-preview.py "$stage/usr/share/fp360-tools/"
+install -m 644 tools/hardware-report.py tools/welcome.py tools/system-center.py tools/optimizer.py tools/performance-monitor.py tools/memory-plan.py tools/storage-plan.py tools/startup-plan.py tools/power-plan.py tools/software-center.py tools/software-catalog.py tools/store-install-plan.py tools/store-authorization.py tools/store-transaction-preview.py tools/store-package-id.py tools/store-resolve.py tools/store-origin.py tools/store-admission.py tools/store-preflight.py "$stage/usr/share/fp360-tools/"
 cat > "$stage/DEBIAN/control" <<EOF
 Package: fp360-tools
 Version: $version
@@ -17,11 +17,11 @@ Section: utils
 Priority: optional
 Architecture: all
 Maintainer: FP360 OS Project
-Depends: python3, python3-gi, gir1.2-gtk-3.0
+Depends: python3, python3-gi, gir1.2-gtk-3.0, python3-apt, gir1.2-packagekitglib-1.0, packagekit
 Description: FP360 OS welcome and system diagnostics
  Lightweight educational desktop utilities for FP360 OS.
 EOF
-for pair in 'fp360-welcome welcome.py' 'fp360-hardware hardware-report.py' 'fp360-system-center system-center.py' 'fp360-optimizer optimizer.py' 'fp360-performance performance-monitor.py' 'fp360-memory memory-plan.py' 'fp360-storage storage-plan.py' 'fp360-startup startup-plan.py' 'fp360-power power-plan.py' 'fp360-software-center software-center.py' 'fp360-software-catalog software-catalog.py' 'fp360-store-plan store-install-plan.py' 'fp360-store-authorization store-authorization.py' 'fp360-store-preview store-transaction-preview.py'; do
+for pair in 'fp360-welcome welcome.py' 'fp360-hardware hardware-report.py' 'fp360-system-center system-center.py' 'fp360-optimizer optimizer.py' 'fp360-performance performance-monitor.py' 'fp360-memory memory-plan.py' 'fp360-storage storage-plan.py' 'fp360-startup startup-plan.py' 'fp360-power power-plan.py' 'fp360-software-center software-center.py' 'fp360-software-catalog software-catalog.py' 'fp360-store-plan store-install-plan.py' 'fp360-store-authorization store-authorization.py' 'fp360-store-preview store-transaction-preview.py' 'fp360-store-preflight store-preflight.py'; do
  read -r name script <<< "$pair"
  printf '#!/bin/sh\nexec /usr/bin/python3 /usr/share/fp360-tools/%s "$@"\n' "$script" > "$stage/usr/bin/$name"
  chmod 755 "$stage/usr/bin/$name"
