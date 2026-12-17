@@ -1,0 +1,2 @@
+# Procedencia APT 0.14
+Consulta de solo lectura mediante python-apt. Expone origen, etiqueta, suite, componente, sitio y confianza según configuración APT local. No valida una firma nueva ni demuestra que el origen sea oficial: trusted=yes puede alterar la confianza. No vincula todavía el identificador PackageKit a un origen concreto ni autoriza transacciones. Pendiente política explícita de repositorios y pruebas CI. Resolve validado en 50162976207.

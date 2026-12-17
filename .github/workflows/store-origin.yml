@@ -1,0 +1,27 @@
+name: Store APT origin checks
+on:
+  push:
+    paths:
+      - tools/store-origin.py
+      - quality/test_store_origin.py
+      - .github/workflows/store-origin.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3-apt
+            python3 -m unittest discover -s /src/quality -p test_store_origin.py
+            dpkg-query -W >/tmp/before
+            python3 /src/tools/store-origin.py libreoffice-writer >/tmp/report
+            cat /tmp/report
+            python3 -c "import json; d=json.load(open(\"/tmp/report\")); assert d[\"has_trusted_remote_origin\"] and not d[\"applied\"]"
+            dpkg-query -W >/tmp/after
+            cmp /tmp/before /tmp/after
+          '
