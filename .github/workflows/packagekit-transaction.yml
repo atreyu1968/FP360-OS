@@ -1,0 +1,21 @@
+name: PackageKit disposable transaction test
+on:
+  push:
+    paths:
+      - quality/packagekit-transaction-check.sh
+      - .github/workflows/packagekit-transaction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends packagekit packagekit-tools dbus systemd python3-gi gir1.2-glib-2.0
+            bash /src/quality/packagekit-transaction-check.sh
+          '

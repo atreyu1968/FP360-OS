@@ -1,0 +1,2 @@
+# Ensayo de transacciones PackageKit
+CI en contenedor Debian 13 desechable. Reutiliza el arranque y resolución ya validados. Instala hello desde repositorios Debian, verifica estado dpkg y ejecución, elimina y comprueba ausencia del estado instalado. Registra diferencias de inventario sin exigir restauración exacta de dependencias. Se ejecuta como root únicamente en el contenedor; no valida Polkit de usuario ordinario ni habilita instalaciones desde Store. No usar el script en equipos de producción.
