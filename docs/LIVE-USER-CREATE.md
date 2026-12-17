@@ -1,0 +1,2 @@
+# Prueba funcional de creación de cuenta Live
+Se ejecuta el componente original Debian 0030-user-setup en contenedor desechable, sin modificarlo. Cuenta ficticia fp360test, UID 1000, directorio personal, marcador y segunda ejecución. No se ejecuta en el host, no se introduce una cuenta persistente en la ISO, no se publica ninguna contraseña. Resultado pendiente. La prueba anterior 50168891050 confirmó dependencia recomendada y guardia de instalación. No sustituye una sesión gráfica real ni certifica seguridad de autenticación.
