@@ -1,0 +1,35 @@
+name: Build and test FP360 tools DEB
+on:
+  push:
+    branches: [main]
+    paths: ['packaging/**', 'tools/**', '.github/workflows/package-tools.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash packaging/build-tools.sh
+      - name: Test installation and removal on Debian 13
+        run: |
+          docker run --rm -v "$PWD/packages:/packages:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends /packages/*.deb xvfb xauth desktop-file-utils
+            fp360-hardware --sample 0.1 > /tmp/report.json
+            python3 -c "import json; assert json.load(open(\"/tmp/report.json\"))[\"schema\"] == \"fp360.hardware.v1\""
+            desktop-file-validate /usr/share/applications/fp360-welcome.desktop
+            xvfb-run -a /usr/bin/python3 -c "import sys; sys.path.insert(0,\"/usr/share/fp360-tools\"); from welcome import Welcome; w=Welcome(); w.show_all(); w.destroy()"
+            apt-get remove -y fp360-tools
+            test ! -e /usr/bin/fp360-welcome
+            test ! -e /usr/bin/fp360-hardware
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fp360-tools-deb
+          path: packages/*
+          if-no-files-found: error
