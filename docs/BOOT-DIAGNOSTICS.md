@@ -1,0 +1,2 @@
+# Alpha 8: diagnóstico de arranque
+Alpha 7 emitió FP360_CI_GRAPHICAL_TIMEOUT en BIOS y UEFI, lo que indica ejecución de la sonda invitada, no necesariamente fallo de firmware. Se añaden hitos y diagnósticos de LightDM, unidades fallidas, procesos, sesiones y registros Xorg en puerto serie, exclusivamente con DMI FP360-CI y boot=live. No se relaja el criterio de éxito. Pendiente nueva compilación y análisis de registros. No se afirma causa raíz.
