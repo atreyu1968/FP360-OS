@@ -1,0 +1,16 @@
+name: Store administrator policy checks
+on:
+  push:
+    paths:
+      - tools/store-policy.py
+      - quality/test_store_policy.py
+      - .github/workflows/store-policy.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_policy.py

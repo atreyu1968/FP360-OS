@@ -1,0 +1,2 @@
+# Política administrativa 0.19
+Lector experimental de /etc/fp360/store-policy.json con apertura relativa a descriptores, O_NOFOLLOW, propietario root, sin escritura de grupo u otros, fichero regular y límite 64 KiB. Esquema fp360.store-policy.v1; lista vacía válida pero deniega admisión. Pruebas unitarias pendientes; aún no conectado al asistente ni empaquetado. No constituye por sí solo una frontera de autorización privilegiada.
