@@ -1,0 +1,2 @@
+# Primer fondo corporativo
+Prototipo no habilitado. Solo para cuentas nuevas: consulta propiedades existentes, espera hasta 20 segundos si faltan, reserva marcador antes de modificar. Si falla parcialmente no reintenta automáticamente para no sobrescribir preferencias. No ejecutar en cuentas existentes. Antes de activar, identificar y sustituir el inicializador anterior y validar sesión real, escalado y varios monitores.

@@ -1,0 +1,16 @@
+name: First wallpaper checks
+on:
+  push:
+    paths:
+      - branding/xfce/**
+      - quality/test_first_wallpaper.py
+      - .github/workflows/first-wallpaper.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_first_wallpaper.py
