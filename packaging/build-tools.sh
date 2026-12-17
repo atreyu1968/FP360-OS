@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-version="${1:-0.1.0~alpha9}"
+version="${1:-0.1.0~alpha10}"
 [[ "$version" =~ ^[0-9][0-9A-Za-z.+~:-]*$ ]] || exit 2
 dpkg --validate-version "$version"
 out="$PWD/packages"
@@ -10,6 +10,8 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 install -d "$stage/DEBIAN" "$stage/usr/share/fp360-tools" "$stage/usr/bin" "$stage/usr/share/applications"
 install -m 644 tools/hardware-report.py tools/welcome.py tools/system-center.py tools/optimizer.py tools/performance-monitor.py tools/memory-plan.py tools/storage-plan.py tools/startup-plan.py tools/power-plan.py tools/software-center.py tools/software-catalog.py tools/store-install-plan.py tools/store-authorization.py tools/store-transaction-preview.py tools/store-package-id.py tools/store-resolve.py tools/store-origin.py tools/store-admission.py tools/store-preflight.py tools/store-policy.py "$stage/usr/share/fp360-tools/"
+install -Dm644 branding/fp360.css "$stage/usr/share/fp360/branding/fp360.css"
+install -Dm644 branding/palette.json "$stage/usr/share/fp360/branding/palette.json"
 cat > "$stage/DEBIAN/control" <<EOF
 Package: fp360-tools
 Version: $version

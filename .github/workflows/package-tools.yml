@@ -2,7 +2,7 @@ name: Build and test FP360 tools DEB
 on:
   push:
     branches: [main]
-    paths: ['packaging/**', 'tools/**', '.github/workflows/package-tools.yml']
+    paths: ['packaging/**', 'tools/**', 'branding/**', '.github/workflows/package-tools.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,10 +20,13 @@ jobs:
           docker run --rm -v "$PWD/packages:/packages:ro" -v "$PWD/quality:/quality:ro" debian:13 bash -ec '
             apt-get update
             apt-get install -y --no-install-recommends /packages/*.deb xvfb xauth desktop-file-utils
+            test -s /usr/share/fp360/branding/fp360.css
+            test -s /usr/share/fp360/branding/palette.json
+            dpkg -S /usr/share/fp360/branding/fp360.css
             fp360-hardware --sample 0.1 > /tmp/report.json
             python3 -c "import json; assert json.load(open(\"/tmp/report.json\"))[\"schema\"] == \"fp360.hardware.v1\""
             desktop-file-validate /usr/share/applications/fp360-welcome.desktop
-            xvfb-run -a /usr/bin/python3 -c "import sys; sys.path.insert(0,\"/usr/share/fp360-tools\"); from welcome import Welcome; w=Welcome(); w.show_all(); w.destroy()"
+            xvfb-run -a /usr/bin/python3 -c "import sys; sys.path.insert(0,\"/usr/share/fp360-tools\"); from welcome import Welcome; w=Welcome(); assert w.brand_loaded; w.show_all(); w.destroy()"
             desktop-file-validate /usr/share/applications/fp360-system-center.desktop
             fp360-optimizer plan --profile lite
             fp360-performance --count 2 --interval 0.2
@@ -40,6 +43,8 @@ jobs:
             dpkg-query -W > /tmp/after
             cmp /tmp/before /tmp/after
             apt-get remove -y fp360-tools
+            test ! -e /usr/share/fp360/branding/fp360.css
+            test ! -e /usr/share/fp360/branding/palette.json
             test ! -e /usr/bin/fp360-software-center
             test ! -e /usr/bin/fp360-software-catalog
             test ! -e /usr/share/applications/fp360-software-center.desktop

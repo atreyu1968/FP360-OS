@@ -1,0 +1,2 @@
+# Paquete fp360-tools 0.1.0~alpha10
+Incluye CSS y paleta compartidos como archivos propiedad del paquete. CI instala en Debian 13, verifica propiedad, carga en bienvenida, ejecuta pruebas existentes y comprueba retirada. La ISO Alpha 10 en curso conserva su paquete alpha9. Antes de integrar este DEB en una nueva ISO, eliminar la duplicación de recursos en build.sh y actualizar la versión esperada. No incluye PNG original ni modifica tema global.
