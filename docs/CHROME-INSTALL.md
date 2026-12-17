@@ -1,0 +1,2 @@
+# Preparación de Chrome
+Comprobador local de arquitectura, Debian 13 y candidato APT. Un candidato disponible no demuestra procedencia ni firma. No descarga, instala ni modifica repositorios. Antes de habilitar instalación, verificar documentación oficial de Google, huella de clave por fuente independiente oficial, Signed-By, origen y política administrativa. Mantener Firefox hasta comprobar Chrome. No redistribuir binarios sin autorización.

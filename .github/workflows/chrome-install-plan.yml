@@ -1,0 +1,16 @@
+name: Chrome installation planning checks
+on:
+  push:
+    paths:
+      - tools/chrome-install-plan.py
+      - quality/test_chrome_install_plan.py
+      - .github/workflows/chrome-install-plan.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_chrome_install_plan.py
