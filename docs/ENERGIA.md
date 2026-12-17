@@ -1,0 +1,2 @@
+# Diagnóstico CPU y energía
+Solo lectura: detecta políticas cpufreq, controlador, governors y preferencias energéticas disponibles, batería y alimentación cuando el kernel los expone. Ausencia de datos no implica fallo. No cambia frecuencias, turbo, límites térmicos, servicios ni suspensión. No mide vatios. Los governors tienen semántica distinta según controlador; powersave no siempre fija frecuencia mínima. Evitar gestores concurrentes con XFCE Power Manager. Validar en equipos físicos antes de aplicar cambios. No incluido en ISO ni paquete todavía.
