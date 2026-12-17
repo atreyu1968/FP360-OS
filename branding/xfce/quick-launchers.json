@@ -8,7 +8,7 @@
   {
     "id": 9,
     "name": "Navegador web",
-    "exec": "firefox-esr",
+    "exec": "exo-open --launch WebBrowser",
     "icon": "web-browser"
   },
   {
