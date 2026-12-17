@@ -1,0 +1,25 @@
+{
+  "schema": "fp360.app-compatibility.v1",
+  "apps": [
+    {
+      "id": "motor-editorial-fp360",
+      "version": "0.27.2",
+      "repository": "atreyu1968/Motor-editorial-FP360",
+      "checks": {
+        "build": "passed",
+        "install": "passed",
+        "remove": "passed",
+        "graphical": "pending",
+        "functional": "pending",
+        "persistence": "pending",
+        "performance": "pending",
+        "distribution": "pending"
+      },
+      "evidence": {
+        "build": 50146665073,
+        "install": 50186612249,
+        "graphical": 50187026831
+      }
+    }
+  ]
+}
