@@ -1,0 +1,2 @@
+# Adaptador de autorización D-Bus
+Prepara consulta CheckAuthorization a Polkit con sujeto system-bus-name. El nombre único debe proceder de los metadatos del método D-Bus del servidor, nunca del cuerpo de la solicitud. Este módulo no ofrece servicio D-Bus ni obtiene por sí mismo el remitente. No ejecutar como CLI privilegiado con identidad suministrada por usuario. Pruebas simuladas de rechazo y fallo cerrado. Pendiente servicio, política del bus, instalación del descriptor Polkit y prueba real con sesiones. No instala paquetes.

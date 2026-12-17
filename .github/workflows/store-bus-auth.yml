@@ -1,0 +1,15 @@
+name: Store D-Bus authorization adapter checks
+on:
+  push:
+    paths:
+      - tools/store-bus-auth.py
+      - quality/test_store_bus_auth.py
+      - .github/workflows/store-bus-auth.yml
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_bus_auth.py
