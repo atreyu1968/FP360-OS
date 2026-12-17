@@ -1,0 +1,2 @@
+# Asistente previo 0.16
+Orquesta origen APT, Resolve, admisión y simulación. Reconsulta candidato al final y rechaza cambios observados. No garantiza atomicidad ni correspondencia de origen PackageKit, no concede autorización y no instala. Política explícita proporcionada por administrador en futuro; CLI experimental no es frontera de seguridad. Pruebas unitarias con dobles, integración real conjunta pendiente. Admisión unitaria validada 50163374404.
