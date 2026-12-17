@@ -1,0 +1,2 @@
+# Comprobación independiente de usuario Live
+Alpha.9 añade user-setup al manifiesto. Este workflow instala live-config, live-config-systemd y user-setup en Debian 13 con Recommends desactivadas y comprueba su presencia y referencias del mecanismo Live. No ejecuta live-config sobre el contenedor ni crea cuentas; no acredita el arranque real. Se ejecuta independientemente de la cola de ISO. Pendiente resultado.

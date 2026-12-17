@@ -1,0 +1,20 @@
+name: Check Debian Live user dependencies
+on:
+  push:
+    paths:
+      - .github/workflows/live-user-dependencies.yml
+      - quality/live-user-dependencies.sh
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            bash /src/quality/live-user-dependencies.sh
+          '
