@@ -1,0 +1,23 @@
+name: Installation lab command checks
+on:
+  push:
+    paths:
+      - tests/install-lab.py
+      - .github/workflows/install-lab-launch.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-utils ovmf
+      - run: |
+          bash tests/prepare-install-lab.sh lab
+          touch candidate.iso
+          for firmware in bios uefi; do
+            python3 tests/install-lab.py lab --firmware "$firmware" --phase install --iso candidate.iso > install.json
+            python3 tests/install-lab.py lab --firmware "$firmware" --phase boot > boot.json
+            python3 -c 'import json; a=json.load(open("install.json")); b=json.load(open("boot.json")); assert "-cdrom" in a and "-cdrom" not in b and "order=c" in b and "none" in b'
+          done
