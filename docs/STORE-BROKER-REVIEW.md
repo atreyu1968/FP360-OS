@@ -1,0 +1,2 @@
+# Revisión independiente
+Núcleo no privilegiado e inyectable para comparar solicitud con preflight recalculado. No es servicio ejecutor ni prueba de identidad. Las pruebas usan informes simulados. El futuro servicio debe obtener identidad del transporte, autorizar, cargar política raíz, verificar todos los orígenes y dependencias y controlar cambios entre revisión y ejecución. Chrome gráfico: run 50184167289 falló por namespaces denegados en Docker; trasladar a VM sin desactivar sandbox.

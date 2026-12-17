@@ -1,0 +1,14 @@
+name: Store broker review checks
+on:
+  push:
+    paths:
+      - tools/store-broker-review.py
+      - tools/store-request.py
+      - quality/test_store_broker_review.py
+      - .github/workflows/store-broker-review.yml
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_broker_review.py
