@@ -1,0 +1,26 @@
+name: Combined update preflight checks
+on:
+  push:
+    paths:
+      - tools/update-preflight.py
+      - quality/test_update_preflight.py
+      - .github/workflows/update-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_update_preflight.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3
+            dpkg-query -W > /tmp/before
+            python3 /src/tools/update-preflight.py > /tmp/report.json
+            python3 -c "import json; d=json.load(open(\"/tmp/report.json\")); assert d[\"preflight_passed\"] and not d[\"installation_enabled\"] and not d[\"origin_verified\"]"
+            dpkg-query -W > /tmp/after
+            cmp /tmp/before /tmp/after
+          '
