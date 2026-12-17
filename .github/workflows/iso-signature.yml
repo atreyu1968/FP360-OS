@@ -1,0 +1,16 @@
+name: ISO manifest signature laboratory
+on:
+  push:
+    paths:
+      - packaging/sign-iso-manifest.sh
+      - quality/test_iso_signature.sh
+      - .github/workflows/iso-signature.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash quality/test_iso_signature.sh
