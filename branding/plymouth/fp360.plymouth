@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=FP360 OS
+Description=Pantalla de arranque corporativa
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/fp360
+ScriptFile=/usr/share/plymouth/themes/fp360/fp360.script

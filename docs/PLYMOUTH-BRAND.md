@@ -1,0 +1,2 @@
+# Arranque corporativo candidato
+Tema estático de Plymouth script con fondo azul marino, nombre blanco y callback de mensajes. No incluye todavía logo original ni indicador de progreso. No activar por defecto: faltan pruebas reales de renderizado, mensajes de error, solicitudes de contraseña (incluido cifrado), Escape, apagado, BIOS/UEFI y comparación de rendimiento. Mantener arranque textual como alternativa. CI valida descriptor y rutas, no ejecuta el intérprete Plymouth. No integrado en ISO ni initramfs.

@@ -1,0 +1,14 @@
+Window.SetBackgroundTopColor(0.023529, 0.168627, 0.313725);
+Window.SetBackgroundBottomColor(0.023529, 0.168627, 0.313725);
+title = Image.Text("FP360 OS", 1, 1, 1, 1, "Sans Bold 36");
+title_sprite = Sprite(title);
+title_sprite.SetX((Window.GetWidth() - title.GetWidth()) / 2);
+title_sprite.SetY((Window.GetHeight() - title.GetHeight()) / 2);
+message_sprite = Sprite();
+fun display_message(text) {
+    image = Image.Text(text, 1, 1, 1);
+    message_sprite.SetImage(image);
+    message_sprite.SetX((Window.GetWidth() - image.GetWidth()) / 2);
+    message_sprite.SetY(Window.GetHeight() * 0.75);
+}
+Plymouth.SetDisplayMessageFunction(display_message);
