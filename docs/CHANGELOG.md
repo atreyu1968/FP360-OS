@@ -36,3 +36,6 @@
 - Integración de fp360-tools mediante packages.chroot y dependencias explícitas.
 - Comprobación del estado instalado en la base dpkg del chroot antes de publicar la ISO.
 - La validación de Alpha.5 sigue pendiente; Alpha.6 no certifica instalación en disco ni arranque gráfico.
+
+## 0.1.0-alpha.7
+Verify FP360 Tools alpha4 directly inside ISO squashfs before publishing; avoid dependence on cleaned chroot. ISO builds triggered by explicit build/config/version changes or manual dispatch, not every tools-only commit. Profile-specific concurrency. Boot validation remains pending.

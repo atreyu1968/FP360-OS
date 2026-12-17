@@ -33,11 +33,16 @@ shopt -s nullglob
 images=(*.iso)
 [[ ${#images[@]} -eq 1 && -s "${images[0]}" ]] || { echo "ISO ausente o ambigua" >&2; exit 1; }
 name="FP360-OS-$version-$profile-amd64"
+# Inspect the actual live filesystem, not the potentially cleaned build chroot.
+verify="$(mktemp -d "$work/verify.XXXXXXXX")"
+xorriso -osirrox on -indev "${images[0]}" -extract /live/filesystem.squashfs "$verify/filesystem.squashfs"
+unsquashfs -cat "$verify/filesystem.squashfs" var/lib/dpkg/status > "$verify/status"
+dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha4'
+unsquashfs -cat "$verify/filesystem.squashfs" usr/share/fp360-tools/software-center.py > /dev/null
+rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"
 manifests=(*.packages)
 if (( ${#manifests[@]} )); then cp "${manifests[0]}" "$root/dist/$name.packages"; fi
-# Verify installed package in the actual chroot database before publishing.
-dpkg-query --admindir="$work/chroot/var/lib/dpkg" -W -f='${Status}\n' fp360-tools | grep -Fx 'install ok installed'
 cd "$root/dist"
 sha256sum "$name.iso" > "$name.sha256"
 sha256sum -c "$name.sha256"
