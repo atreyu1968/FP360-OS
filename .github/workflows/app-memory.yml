@@ -1,0 +1,16 @@
+name: App memory measurement checks
+on:
+  push:
+    paths:
+      - tools/app-memory.py
+      - quality/test_app_memory.py
+      - .github/workflows/app-memory.yml
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_app_memory.py
+      - run: python3 tools/app-memory.py $$
