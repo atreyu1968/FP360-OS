@@ -32,7 +32,17 @@ jobs:
             fp360-startup
             fp360-power
             FP360_CENTER_SCRIPT=/usr/share/fp360-tools/system-center.py xvfb-run -a /usr/bin/python3 /quality/smoke_system_center.py
+            desktop-file-validate /usr/share/applications/fp360-software-center.desktop
+            fp360-software-catalog > /tmp/catalog.json
+            FP360_SOFTWARE_SCRIPT=/usr/share/fp360-tools/software-center.py xvfb-run -a /usr/bin/python3 /quality/smoke_software_center.py
+            dpkg-query -W > /tmp/before
+            apt-get -s --no-remove install libreoffice-writer > /tmp/simulation
+            dpkg-query -W > /tmp/after
+            cmp /tmp/before /tmp/after
             apt-get remove -y fp360-tools
+            test ! -e /usr/bin/fp360-software-center
+            test ! -e /usr/bin/fp360-software-catalog
+            test ! -e /usr/share/applications/fp360-software-center.desktop
             for name in system-center optimizer performance memory storage startup power; do test ! -e "/usr/bin/fp360-$name"; done
             test ! -e /usr/share/applications/fp360-system-center.desktop
             test ! -e /usr/bin/fp360-welcome

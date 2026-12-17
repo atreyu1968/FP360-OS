@@ -1,7 +1,8 @@
 import importlib.util
+import os
 from pathlib import Path
 from gi.repository import GLib
-s=importlib.util.spec_from_file_location("center",Path(__file__).resolve().parents[1]/"tools/software-center.py")
+s=importlib.util.spec_from_file_location("center",Path(os.environ.get("FP360_SOFTWARE_SCRIPT",str(Path(__file__).resolve().parents[1]/"tools/software-center.py"))))
 m=importlib.util.module_from_spec(s)
 s.loader.exec_module(m)
 assert m.simulation_args("gimp")==["/usr/bin/apt-get","-s","--no-remove","install","gimp"]

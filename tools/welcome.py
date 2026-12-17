@@ -35,6 +35,10 @@ class Welcome(Gtk.Window):
         self.center_button.connect("clicked", self.open_center)
         self.center_button.set_sensitive(Path(__file__).with_name("system-center.py").is_file())
         box.pack_start(self.center_button, False, False, 0)
+        software=Gtk.Button(label="Centro de aplicaciones")
+        software.set_sensitive(Path(__file__).with_name("software-center.py").is_file())
+        software.connect("clicked",self.open_software)
+        box.pack_start(software,False,False,0)
         for label, command in [("Explorador de archivos", "thunar"), ("Configuración del escritorio", "xfce4-settings-manager"), ("Navegador web", "firefox-esr"), ("Procesador de textos", "lowriter"), ("Hoja de cálculo", "localc")]:
             button = Gtk.Button(label=label)
             executable = shutil.which(command)
@@ -55,6 +59,12 @@ class Welcome(Gtk.Window):
             process.terminate()
         if Gtk.main_level():
             Gtk.main_quit()
+
+    def open_software(self,button):
+        try:
+            subprocess.Popen([sys.executable,str(Path(__file__).with_name("software-center.py"))],start_new_session=True)
+        except OSError as exc:
+            self.status.set_text("No se pudo abrir Software Center: "+str(exc))
 
     def open_center(self,button):
         try:
