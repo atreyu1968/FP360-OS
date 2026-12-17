@@ -1,0 +1,2 @@
+# Medición automática de reposo
+Cerrar aplicaciones y dejar el equipo sin interacción. python3 tools/idle-benchmark.py --confirm-idle --output informe.json. Espera 120 segundos y mide tres series consecutivas de 60 segundos; aproximadamente cinco minutos. Exporta muestras originales y evaluación. No comprueba por sí mismo que el equipo esté en reposo; el operador lo declara. No sobrescribe archivos; una interrupción puede dejar archivo incompleto. CI simula reloj y muestras, no mide rendimiento real. No integrado en ISO.

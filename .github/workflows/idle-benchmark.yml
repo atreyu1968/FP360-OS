@@ -1,0 +1,16 @@
+name: Idle benchmark pipeline checks
+on:
+  push:
+    paths:
+      - tools/idle-benchmark.py
+      - quality/test_idle_benchmark.py
+      - .github/workflows/idle-benchmark.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_idle_benchmark.py
