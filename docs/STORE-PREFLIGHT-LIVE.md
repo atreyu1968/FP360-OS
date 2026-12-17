@@ -1,0 +1,2 @@
+# Integración 0.17
+Prueba conjunta en contenedor Debian 13: origen, Resolve, admisión, simulación y reconsulta. Caso permitido y política vacía denegada; inventario dpkg idéntico. La política positiva se deriva exclusivamente como fixture de laboratorio del contenedor desechable, no debe usarse en producción. No prueba autenticación ni instala. Pendiente resultado CI. Pruebas unitarias previas superadas 50163559389.

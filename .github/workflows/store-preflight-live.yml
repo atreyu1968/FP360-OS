@@ -1,0 +1,22 @@
+name: Store combined Debian integration
+on:
+  push:
+    paths:
+      - quality/store-preflight-live.sh
+      - .github/workflows/store-preflight-live.yml
+      - tools/store-preflight.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends packagekit packagekit-tools dbus systemd python3-gi python3-apt gir1.2-packagekitglib-1.0
+            bash /src/quality/store-preflight-live.sh
+          '
