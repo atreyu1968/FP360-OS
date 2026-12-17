@@ -1,0 +1,2 @@
+# Laboratorio Debian 13
+Contenedor desechable, bus de sistema y descriptor Polkit reales. Comprueba acceso de usuario normal, InstallationEnabled=false, denegación sin sesión administrativa y rechazo de argumento de identidad. No prueba autorización positiva ni distingue todavía denegación Polkit de error de comunicación (adaptador falla cerrado). No instala aplicaciones mediante el servicio. Pendiente ejecución; posteriormente probar sesión activa y agente Polkit en VM.

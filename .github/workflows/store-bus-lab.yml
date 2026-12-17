@@ -1,0 +1,22 @@
+name: Store Debian D-Bus denial lab
+on:
+  push:
+    paths:
+      - tests/store-bus-lab.sh
+      - tools/store-bus-service.py
+      - tools/store-bus-auth.py
+      - security/org.fp360.Store.conf
+      - security/org.fp360.store.policy
+      - .github/workflows/store-bus-lab.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker run --rm -v "$PWD:/src:ro" debian:13 bash /src/tests/store-bus-lab.sh
