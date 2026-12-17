@@ -88,7 +88,7 @@ def run(iso, out, firmware, timeout):
         with error.open("wb") as log:
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
             try:
-                # Alpha.4 screenshots show both boot menus waiting for Enter.
+                # Alpha.4 timed out; a waiting boot menu is an unverified hypothesis.
                 time.sleep(45 if acceleration == "tcg" else 15)
                 if proc.poll() is None:
                     screenshot(qmp, out / f"{firmware}-before-selection.ppm")

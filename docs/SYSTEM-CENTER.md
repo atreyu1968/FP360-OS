@@ -1,2 +1,4 @@
 # FP360 System Center
 Primera interfaz GTK3 nativa. Ejecuta siete herramientas locales con argumentos fijos, sin shell, de forma asíncrona; muestra JSON y estado de ejecución. Cambiar sección cancela el proceso anterior; límite de 30 segundos. No aplica ajustes ni requiere sudo. Los planes usan Lite inicialmente. Ejecutar python3 tools/system-center.py con python3-gi y gir1.2-gtk-3.0 instalados. Prueba gráfica Xvfb recorre siete secciones. Pendiente presentación amigable de métricas, selección de perfil, exportación, integración DEB e ISO, validación física.
+## Selección y exportación
+Selector Lite/Education/Studio para los planes de escritorio y memoria; no aplica cambios. Exportación JSON del último diagnóstico con perfil capturado al iniciar, creación exclusiva sin sobrescritura. Revisar datos antes de compartir. Prueba GTK verifica selección Education y exportación sin sobrescritura. Pendiente CI.
