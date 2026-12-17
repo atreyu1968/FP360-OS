@@ -38,4 +38,13 @@ assert len(w.filtered)==0
 w.search.set_text("")
 w.filtered.refilter()
 assert len(w.filtered)==len(w.store)
+assert Path(m.__file__).with_name("store-authorization.py").is_file()
+w.authorization.emit("clicked")
+loop=GLib.MainLoop()
+GLib.timeout_add(100,poll)
+GLib.timeout_add_seconds(25,lambda:(loop.quit(),False)[1])
+loop.run()
+assert w.proc is None
+assert w.status.get_text()=="Permisos consultados. Instalación real no habilitada.",w.status.get_text()
+assert "No autoriza ninguna transacción" in buf.get_text(buf.get_start_iter(),buf.get_end_iter(),True)
 w.destroy()

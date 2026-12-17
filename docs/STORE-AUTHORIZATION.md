@@ -1,2 +1,2 @@
-# Cliente de autorización 0.9.1
-Sonda de solo lectura para usuario actual. Prueba de política Debian superada en CI 50161099419 y cliente en 50161347569. La interfaz GTK incorpora Consultar permisos, ejecuta la sonda de forma asíncrona y valida esquema y estados. No habilita transacciones. Pendiente prueba gráfica específica y empaquetado DEB; no sustituye autorización por transacción.
+# Cliente de autorización 0.9.2
+Incluido en fp360-tools 0.1.0~alpha6, comando fp360-store-authorization. Prueba GTK pulsa Consultar permisos, espera respuesta asíncrona y verifica mensaje sin transacción. La prueba funciona también sin servicio Polkit: no acredita autenticación positiva. Pendiente CI. No habilita instalaciones.
