@@ -1,0 +1,2 @@
+# Ensayo de autorización
+Comprueba la política real de Debian para org.freedesktop.packagekit.package-install con un usuario ordinario sin agente gráfico. Exige código 1 de pkcheck (no autorizado), no acepta errores de infraestructura como éxito. No modifica políticas ni instala paquetes durante la comprobación. No prueba sesión gráfica activa, autenticación positiva ni restricciones específicas del catálogo; pendientes en VM. La prueba anterior de transacciones root superó CI 50149062877. ISO Alpha 7 compilada pero prueba de arranque fallida, run 50145970855.
