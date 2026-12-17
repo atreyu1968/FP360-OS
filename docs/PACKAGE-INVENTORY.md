@@ -1,0 +1,2 @@
+# Inventario de paquetes
+Herramienta independiente para convertir el status de dpkg extraído de filesystem.squashfs en JSON ordenado. Registra nombre, arquitectura, versión, fuente declarada y SHA256 del status. No es SBOM estándar, no incluye dependencias completas, licencias ni vulnerabilidades. No se integra aún en build.sh para no alterar la compilación Alpha.9 activa. CI con datos ficticios y Debian 13 real pendiente.

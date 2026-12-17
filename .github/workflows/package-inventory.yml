@@ -1,0 +1,23 @@
+name: Debian package inventory checks
+on:
+  push:
+    paths:
+      - tools/package-inventory.py
+      - quality/test_package_inventory.py
+      - .github/workflows/package-inventory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_package_inventory.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3
+            python3 /src/tools/package-inventory.py /var/lib/dpkg/status --output /tmp/inventory.json
+            python3 -c "import json; d=json.load(open(\"/tmp/inventory.json\")); assert d[\"count\"]>0; assert any(p[\"name\"]==\"python3\" for p in d[\"packages\"])"
+          '
