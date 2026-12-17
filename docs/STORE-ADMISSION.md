@@ -1,0 +1,2 @@
+# Admisión 0.15
+Preflight puro con política explícita de cinco campos exactos por origen. Sin reglas se rechaza; todos los orígenes remotos deben estar permitidos y marcados trusted por APT. Comprueba nombre, versión y arquitectura del identificador único. No vincula el campo origen de PackageKit a la fuente APT ni valida firmas independientemente; no autoriza instalaciones. Política de producción pendiente, sin lista permisiva por defecto. CI de origen superada 50163192122. Pruebas de admisión pendientes.
