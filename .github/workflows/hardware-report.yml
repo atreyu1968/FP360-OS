@@ -1,0 +1,23 @@
+name: Hardware diagnostic checks
+on:
+  push:
+    branches: [main]
+    paths: ['tools/hardware-report.py', 'quality/test_hardware_report.py', '.github/workflows/hardware-report.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s quality -v
+      - run: python3 tools/hardware-report.py --output hardware-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hardware-report-ci
+          path: hardware-report.json
+          if-no-files-found: error
