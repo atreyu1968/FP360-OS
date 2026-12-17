@@ -1,0 +1,2 @@
+# Identidad de inicio de sesión
+Configuración candidata LightDM GTK greeter, fondo SVG provisional y tema Adwaita. Mantiene controles de accesibilidad, idioma, sesión y apagado. stage-login.sh prepara archivos en un directorio de staging de confianza, no ejecutar sobre el sistema anfitrión. No integrado en ISO. CI comprueba rutas y contenido, no arranque gráfico ni compatibilidad efectiva de opciones. El logo original aprobado sigue pendiente. No cambia autenticación ni autologin.
