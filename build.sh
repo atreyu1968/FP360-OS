@@ -35,4 +35,8 @@ if (( ${#manifests[@]} )); then cp "${manifests[0]}" "$root/dist/$name.packages"
 cd "$root/dist"
 sha256sum "$name.iso" > "$name.sha256"
 sha256sum -c "$name.sha256"
+xorriso -indev "$name.iso" -report_el_torito plain > "$name.boot-report.txt" 2>&1
+# Check that the ISO advertises both boot platforms; this is not a boot test.
+grep -Eq "El Torito boot img.*BIOS" "$name.boot-report.txt"
+grep -Eq "El Torito boot img.*UEFI" "$name.boot-report.txt"
 echo "ISO generada: $root/dist/$name.iso (arranque e instalación pendientes de prueba)"

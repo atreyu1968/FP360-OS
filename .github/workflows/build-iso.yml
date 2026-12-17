@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Static validation
         run: bash tests/check-config.sh
       - name: Build inside Debian 13 container
@@ -29,8 +31,10 @@ jobs:
           case "$PROFILE" in lite|education|studio) ;; *) exit 2;; esac
           docker run --rm --privileged -e PROFILE -v "$PWD:/src" -w /src debian:13 bash -ec '
             export DEBIAN_FRONTEND=noninteractive
+            sed -i "s/^Components: main$/Components: main contrib non-free-firmware/" /etc/apt/sources.list.d/debian.sources
             apt-get update
             apt-get install -y --no-install-recommends live-build debootstrap xorriso squashfs-tools ca-certificates
+            bash tests/check-packages.sh "$PROFILE"
             bash build.sh "$PROFILE"
           '
       - name: Upload ISO and verification metadata
@@ -41,6 +45,7 @@ jobs:
             dist/*.iso
             dist/*.sha256
             dist/*.packages
+            dist/*.boot-report.txt
           if-no-files-found: error
           retention-days: 7
       - name: Upload build log
