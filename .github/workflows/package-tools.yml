@@ -17,14 +17,24 @@ jobs:
       - run: bash packaging/build-tools.sh
       - name: Test installation and removal on Debian 13
         run: |
-          docker run --rm -v "$PWD/packages:/packages:ro" debian:13 bash -ec '
+          docker run --rm -v "$PWD/packages:/packages:ro" -v "$PWD/quality:/quality:ro" debian:13 bash -ec '
             apt-get update
             apt-get install -y --no-install-recommends /packages/*.deb xvfb xauth desktop-file-utils
             fp360-hardware --sample 0.1 > /tmp/report.json
             python3 -c "import json; assert json.load(open(\"/tmp/report.json\"))[\"schema\"] == \"fp360.hardware.v1\""
             desktop-file-validate /usr/share/applications/fp360-welcome.desktop
             xvfb-run -a /usr/bin/python3 -c "import sys; sys.path.insert(0,\"/usr/share/fp360-tools\"); from welcome import Welcome; w=Welcome(); w.show_all(); w.destroy()"
+            desktop-file-validate /usr/share/applications/fp360-system-center.desktop
+            fp360-optimizer plan --profile lite
+            fp360-performance --count 2 --interval 0.2
+            fp360-memory
+            fp360-storage
+            fp360-startup
+            fp360-power
+            FP360_CENTER_SCRIPT=/usr/share/fp360-tools/system-center.py xvfb-run -a /usr/bin/python3 /quality/smoke_system_center.py
             apt-get remove -y fp360-tools
+            for name in system-center optimizer performance memory storage startup power; do test ! -e "/usr/bin/fp360-$name"; done
+            test ! -e /usr/share/applications/fp360-system-center.desktop
             test ! -e /usr/bin/fp360-welcome
             test ! -e /usr/bin/fp360-hardware
           '

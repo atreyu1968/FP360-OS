@@ -1,7 +1,8 @@
 import importlib.util
+import os
 from pathlib import Path
 from gi.repository import GLib
-spec=importlib.util.spec_from_file_location("center",Path(__file__).resolve().parents[1]/"tools/system-center.py")
+spec=importlib.util.spec_from_file_location("center",Path(os.environ.get("FP360_CENTER_SCRIPT", str(Path(__file__).resolve().parents[1]/"tools/system-center.py"))))
 m=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 w=m.Center()
