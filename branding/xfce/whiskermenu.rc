@@ -1,0 +1,7 @@
+button-title=Inicio
+button-icon=/usr/share/pixmaps/fp360-menu.svg
+show-button-title=true
+show-button-icon=true
+show-category-names=true
+show-category-icons=true
+show-application-icons=true

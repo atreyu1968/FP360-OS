@@ -1,0 +1,2 @@
+# Menú de inicio corporativo candidato
+Icono funcional provisional de cuatro módulos, no sustituye el logo oficial aprobado. Configuración Whisker con título Inicio. Script para staging de confianza; no ejecutar sobre anfitrión. La ruta whiskermenu-1.rc presupone ID 1 del plugin: comprobar contra XML del panel antes de integrar. No modifica usuarios existentes ni el panel. CI valida archivos, no renderizado ni opciones reales del plugin. Pendiente integración y prueba gráfica.

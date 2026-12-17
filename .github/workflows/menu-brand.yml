@@ -1,0 +1,16 @@
+name: XFCE menu branding checks
+on:
+  push:
+    paths:
+      - branding/xfce/**
+      - quality/test_menu_brand.py
+      - .github/workflows/menu-brand.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_menu_brand.py
