@@ -1,0 +1,22 @@
+name: Store PackageKit resolve integration
+on:
+  push:
+    paths:
+      - tools/store-resolve.py
+      - quality/store-resolve-check.sh
+      - .github/workflows/store-resolve.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends packagekit packagekit-tools dbus systemd python3-gi gir1.2-packagekitglib-1.0
+            bash /src/quality/store-resolve-check.sh
+          '
