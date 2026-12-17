@@ -1,0 +1,22 @@
+name: XFCE quick launcher staging
+on:
+  push:
+    paths:
+      - branding/xfce/**
+      - .github/workflows/quick-launchers.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          stage=$(mktemp -d)
+          cp -a live/config/includes.chroot/. "$stage/"
+          python3 branding/xfce/stage-launchers.py "$stage"
+          for id in 8 9 10; do
+            test -s "$stage/etc/skel/.config/xfce4/panel/launcher-$id/fp360-$id.desktop"
+          done
+          if python3 branding/xfce/stage-launchers.py "$stage"; then exit 1; fi

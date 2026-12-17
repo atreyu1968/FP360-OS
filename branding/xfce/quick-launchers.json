@@ -1,0 +1,20 @@
+[
+  {
+    "id": 8,
+    "name": "Explorador de archivos",
+    "exec": "thunar",
+    "icon": "system-file-manager"
+  },
+  {
+    "id": 9,
+    "name": "Navegador web",
+    "exec": "firefox-esr",
+    "icon": "web-browser"
+  },
+  {
+    "id": 10,
+    "name": "FP360 Store",
+    "exec": "fp360-software-center",
+    "icon": "system-software-install"
+  }
+]
