@@ -6,7 +6,21 @@ import subprocess
 import sys
 import gi
 gi.require_version("Gtk","3.0")
-from gi.repository import Gtk, Gio, GLib
+from gi.repository import Gtk, Gio, GLib, Gdk
+
+def load_brand():
+    for path in (Path(__file__).resolve().parents[1]/'branding/fp360.css',Path('/usr/share/fp360/branding/fp360.css')):
+        if path.is_file():
+            try:
+                provider=Gtk.CssProvider()
+                provider.load_from_path(str(path))
+                Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+                return True
+            except GLib.Error:
+                return False
+    return False
+
+
 
 TOOLS={
 "Hardware":("hardware-report.py","--sample","1"),
@@ -22,6 +36,7 @@ class Center(Gtk.Window):
     def __init__(self):
         super().__init__(title="FP360 System Center")
         self.set_default_size(850,540)
+        self.brand_loaded=load_brand()
         self.process=None
         self.generation=0
         self.report=None
@@ -30,7 +45,9 @@ class Center(Gtk.Window):
         outer=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
         outer.set_border_width(12)
         self.add(outer)
-        outer.pack_start(Gtk.Label(label="FP360 System Center — Diagnóstico del sistema"),False,False,0)
+        header=Gtk.Label(label="FP360 System Center — Diagnóstico del sistema")
+        header.get_style_context().add_class("fp360-header")
+        outer.pack_start(header,False,False,0)
         body=Gtk.Box(spacing=12)
         outer.pack_start(body,True,True,0)
         nav=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=6)
@@ -55,6 +72,7 @@ class Center(Gtk.Window):
         scroll.add(self.view)
         right.pack_start(scroll,True,True,0)
         self.export=Gtk.Button(label='Exportar diagnóstico JSON')
+        self.export.get_style_context().add_class('fp360-primary')
         self.export.set_sensitive(False)
         self.export.connect('clicked',self.export_report)
         right.pack_start(self.export,False,False,0)
