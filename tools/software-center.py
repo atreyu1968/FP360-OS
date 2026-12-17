@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""GTK catalog and non-privileged APT simulation."""
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import gi
+gi.require_version("Gtk","3.0")
+from gi.repository import Gtk,Gio,GLib
+spec=importlib.util.spec_from_file_location("catalog",Path(__file__).with_name("software-catalog.py"))
+catalog=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(catalog)
+
+def simulation_args(package):
+    if package not in {p for p,_,_ in catalog.CATALOG}:
+        raise ValueError("Paquete fuera del catálogo")
+    return ["/usr/bin/apt-get","-s","--no-remove","install",package]
+
+class Center(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="FP360 Software Center")
+        self.set_default_size(850,600)
+        self.proc=None
+        self.generation=0
+        box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
+        box.set_border_width(12)
+        self.add(box)
+        self.status=Gtk.Label(label="Catálogo local. No instala ni elimina paquetes.")
+        box.pack_start(self.status,False,False,0)
+        self.store=Gtk.ListStore(str,str,str,str,str)
+        self.tree=Gtk.TreeView(model=self.store)
+        for i,label in enumerate(("Paquete","Aplicación","Categoría","Instalada","Candidata")):
+            self.tree.append_column(Gtk.TreeViewColumn(label,Gtk.CellRendererText(),text=i))
+        scroll=Gtk.ScrolledWindow()
+        scroll.add(self.tree)
+        box.pack_start(scroll,True,True,0)
+        buttons=Gtk.Box(spacing=8)
+        box.pack_start(buttons,False,False,0)
+        refresh=Gtk.Button(label="Consultar catálogo")
+        refresh.connect("clicked",lambda *_:self.refresh())
+        buttons.pack_start(refresh,False,False,0)
+        simulate=Gtk.Button(label="Simular instalación")
+        simulate.connect("clicked",self.simulate)
+        buttons.pack_start(simulate,False,False,0)
+        self.output=Gtk.TextView(editable=False,monospace=True,wrap_mode=Gtk.WrapMode.WORD_CHAR)
+        scroll2=Gtk.ScrolledWindow()
+        scroll2.set_min_content_height(150)
+        scroll2.add(self.output)
+        box.pack_start(scroll2,True,True,0)
+        self.connect("destroy",self.close_center)
+    def refresh(self):
+        self.start([sys.executable,str(Path(__file__).with_name("software-catalog.py"))],"catalog")
+    def simulate(self,*args):
+        model,it=self.tree.get_selection().get_selected()
+        if it is None:
+            self.status.set_text("Seleccione un paquete.")
+            return
+        self.start(simulation_args(model[it][0]),"simulation")
+    def start(self,args,kind):
+        self.generation+=1
+        g=self.generation
+        if self.proc is not None:
+            self.proc.force_exit()
+        self.status.set_text("Consultando…")
+        try:
+            self.proc=Gio.Subprocess.new(args,Gio.SubprocessFlags.STDOUT_PIPE|Gio.SubprocessFlags.STDERR_PIPE)
+            self.proc.communicate_utf8_async(None,None,self.finished,(g,kind))
+            GLib.timeout_add_seconds(90,self.timeout,g)
+        except GLib.Error as exc:
+            self.proc=None
+            self.status.set_text(str(exc))
+    def timeout(self,g):
+        if g==self.generation and self.proc is not None:
+            self.proc.force_exit()
+        return False
+    def finished(self,proc,result,context):
+        g,kind=context
+        if g!=self.generation:return
+        self.proc=None
+        try:
+            ok,out,err=proc.communicate_utf8_finish(result)
+            if kind=="catalog" and ok and proc.get_successful():
+                data=json.loads(out)
+                self.store.clear()
+                for e in data["entries"]:
+                    self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])
+                self.status.set_text("Catálogo local consultado.")
+            else:
+                self.output.get_buffer().set_text((out or "")+"\n"+(err or ""))
+                self.status.set_text("Simulación completada; no garantiza instalación." if ok and proc.get_successful() else "Consulta fallida o interrumpida.")
+        except (GLib.Error,ValueError,KeyError) as exc:
+            self.status.set_text(str(exc))
+    def close_center(self,*args):
+        self.generation+=1
+        if self.proc is not None:
+            self.proc.force_exit()
+            self.proc=None
+if __name__=="__main__":
+    w=Center()
+    w.connect("destroy",Gtk.main_quit)
+    w.show_all()
+    w.refresh()
+    Gtk.main()
