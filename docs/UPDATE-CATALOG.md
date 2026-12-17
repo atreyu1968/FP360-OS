@@ -1,0 +1,2 @@
+# Catálogo de actualizaciones
+/usr/bin/python3 tools/update-catalog.py requiere python3-apt. Lee caché local, no refresca índices ni instala. Puede estar desactualizada. Tamaños excluyen dependencias y no son descarga total. security_origin_hint indica metadatos de origen Debian Security confiable según APT local, no prueba de CVE ni autenticación independiente. Prueba positiva simulada y lectura real en Debian 13 pendientes. No integrado en ISO.

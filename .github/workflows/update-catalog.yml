@@ -1,0 +1,26 @@
+name: Read-only APT update catalog
+on:
+  push:
+    paths:
+      - tools/update-catalog.py
+      - quality/test_update_catalog.py
+      - .github/workflows/update-catalog.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_update_catalog.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3-apt
+            dpkg-query -W > /tmp/before
+            /usr/bin/python3 /src/tools/update-catalog.py > /tmp/updates.json
+            python3 -c "import json; d=json.load(open(\"/tmp/updates.json\")); assert d[\"schema\"]==\"fp360.update-catalog.v1\" and not d[\"applied\"] and not d[\"cache_refreshed\"]"
+            dpkg-query -W > /tmp/after
+            cmp /tmp/before /tmp/after
+          '
