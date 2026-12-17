@@ -34,15 +34,22 @@ for i in $(seq 1 30); do
 done
 pkaction --action-id org.freedesktop.packagekit.package-install --verbose
 # An ordinary user without a desktop authentication agent must not be authorized.
-runuser -u fp360test -- bash -c '
-  set +e
-  output=$(pkcheck --action-id org.freedesktop.packagekit.package-install --process "$" 2>&1)
-  rc=$?
-  printf "%s\n" "$output"
-  if [ "$rc" = 1 ]; then exit 0; fi
-  if [ "$rc" = 2 ] && printf "%s\n" "$output" | grep -Fq "Authorization requires authentication"; then exit 0; fi
-  exit 1
-'
+runuser -u fp360test -- bash -s <<'CHECK_POLICY'
+set -eu
+pid=$$
+start=$(awk '{print $22}' "/proc/$pid/stat")
+uid=$(id -u)
+set +e
+output=$(pkcheck --action-id org.freedesktop.packagekit.package-install --process "$pid,$start,$uid" 2>&1)
+rc=$?
+set -e
+printf 'pkcheck exit=%s\n%s\n' "$rc" "$output"
+case "$rc" in
+  1) exit 0 ;;
+  2) printf '%s\n' "$output" | grep -Fq 'Authorization requires authentication' ;;
+  *) exit 1 ;;
+esac
+CHECK_POLICY
 dpkg-query -W > /tmp/after-policy
 cmp /tmp/before /tmp/after-policy
 echo FP360_POLICY_DENIAL_OK
