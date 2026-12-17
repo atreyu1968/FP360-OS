@@ -1,0 +1,2 @@
+# Evaluación de reposo Lite
+Evaluador de informes aportados, no mide por sí mismo. Esquema fp360.idle-series.v1: duration_seconds >=60, settled_seconds >=120, mean_ram_mib (MemTotal-MemAvailable), mean_cpu_percent (CPU agregada, iowait como idle). Tres series independientes como mínimo, mismo equipo y condiciones, mediana de medias <=650 MiB y <=3%. El adaptador desde performance-monitor.py queda pendiente. No certifica hardware, arranque ni aplicaciones. CI con datos ficticios pendiente.
