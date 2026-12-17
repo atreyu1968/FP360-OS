@@ -1,0 +1,16 @@
+name: Installed system verifier checks
+on:
+  push:
+    paths:
+      - tools/installed-check.py
+      - quality/test_installed_check.py
+      - .github/workflows/installed-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_installed_check.py

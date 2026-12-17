@@ -1,0 +1,2 @@
+# Verificador del sistema instalado
+Ejecutar python3 tools/installed-check.py desde el candidato instalado. Consulta /proc/cmdline, findmnt, firmware y dpkg. Solo admite ext4, btrfs, xfs en esta fase; otros sistemas requieren revisión. Ausencia de EFI se interpreta como BIOS, no prueba independiente. No certifica persistencia, arranque gráfico ni instalación completa; requiere prueba de reinicio con ISO retirada. CI usa datos ficticios. No integrado en ISO.
