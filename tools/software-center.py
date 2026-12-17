@@ -18,7 +18,7 @@ def simulation_args(package):
 
 class Center(Gtk.Window):
     def __init__(self):
-        super().__init__(title="FP360 Software Center")
+        super().__init__(title="FP360 Store")
         self.set_default_size(850,600)
         self.proc=None
         self.generation=0
@@ -28,7 +28,26 @@ class Center(Gtk.Window):
         self.status=Gtk.Label(label="Catálogo local. No instala ni elimina paquetes.")
         box.pack_start(self.status,False,False,0)
         self.store=Gtk.ListStore(str,str,str,str,str)
-        self.tree=Gtk.TreeView(model=self.store)
+        filters=Gtk.Box(spacing=8)
+        box.pack_start(filters,False,False,0)
+        self.search=Gtk.SearchEntry()
+        self.search.set_placeholder_text("Buscar aplicaciones o paquetes")
+        filters.pack_start(self.search,True,True,0)
+        self.category=Gtk.ComboBoxText()
+        for value in ["Todas"]+sorted({c for _,_,c in catalog.CATALOG}):
+            self.category.append_text(value)
+        self.category.set_active(0)
+        filters.pack_start(self.category,False,False,0)
+        self.availability=Gtk.ComboBoxText()
+        for value in ["Todas","Instaladas","Disponibles","Sin candidato"]:
+            self.availability.append_text(value)
+        self.availability.set_active(0)
+        filters.pack_start(self.availability,False,False,0)
+        self.filtered=self.store.filter_new()
+        self.filtered.set_visible_func(self.visible)
+        for widget,signal in [(self.search,"search-changed"),(self.category,"changed"),(self.availability,"changed")]:
+            widget.connect(signal,lambda *_:self.filtered.refilter())
+        self.tree=Gtk.TreeView(model=self.filtered)
         for i,label in enumerate(("Paquete","Aplicación","Categoría","Instalada","Candidata")):
             self.tree.append_column(Gtk.TreeViewColumn(label,Gtk.CellRendererText(),text=i))
         scroll=Gtk.ScrolledWindow()
@@ -48,6 +67,12 @@ class Center(Gtk.Window):
         scroll2.add(self.output)
         box.pack_start(scroll2,True,True,0)
         self.connect("destroy",self.close_center)
+    def visible(self,model,it,*args):
+        p,n,c,installed,candidate=model[it]
+        term=self.search.get_text().strip().casefold()
+        category=self.category.get_active_text()
+        availability=self.availability.get_active_text()
+        return (not term or term in (p+" "+n+" "+c).casefold()) and (category=="Todas" or category==c) and (availability=="Todas" or availability=="Instaladas" and installed!="—" or availability=="Disponibles" and candidate!="—" and installed=="—" or availability=="Sin candidato" and candidate=="—" and installed=="—")
     def refresh(self):
         self.start([sys.executable,str(Path(__file__).with_name("software-catalog.py"))],"catalog")
     def simulate(self,*args):

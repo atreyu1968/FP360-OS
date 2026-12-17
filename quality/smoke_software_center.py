@@ -23,4 +23,14 @@ GLib.timeout_add(200,poll)
 GLib.timeout_add_seconds(100,lambda:(loop.quit(),False)[1])
 loop.run()
 assert len(w.store)==len(m.catalog.CATALOG),w.status.get_text()
+w.search.set_text("gimp")
+w.filtered.refilter()
+assert len(w.filtered)==1
+assert w.filtered[0][0]=="gimp"
+w.search.set_text("no-such-fp360-application")
+w.filtered.refilter()
+assert len(w.filtered)==0
+w.search.set_text("")
+w.filtered.refilter()
+assert len(w.filtered)==len(w.store)
 w.destroy()

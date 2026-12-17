@@ -14,6 +14,14 @@ CATALOG=[
 ("audacity","Edición de audio","Multimedia"),
 ("obs-studio","Grabación y emisión","Multimedia"),
 ("geany","Editor de código","Desarrollo"),
+("qgis","QGIS","Agraria y cartografía"),
+("freecad","FreeCAD","Diseño técnico"),
+("librecad","LibreCAD","Diseño técnico"),
+("kicad","KiCad","Electricidad y electrónica"),
+("qelectrotech","QElectroTech","Electricidad y electrónica"),
+("blender","Blender","Multimedia"),
+("kdenlive","Kdenlive","Multimedia"),
+("sqlitebrowser","DB Browser for SQLite","Desarrollo"),
 ("fp360-tools","Herramientas FP360","Sistema"),
 ]
 def query(args):

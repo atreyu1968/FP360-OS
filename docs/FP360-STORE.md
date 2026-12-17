@@ -1,0 +1,2 @@
+# FP360 Store — piloto 0.1
+Evolución GTK3 de Software Center: búsqueda local, categorías y filtros de instalación/candidato APT. Catálogo ampliado a diseño técnico, agraria y electrónica. La disponibilidad procede del índice local, no garantiza compatibilidad ni origen autorizado. Solo simulación; no instala ni modifica repositorios. Pendientes fichas visuales, autorización Polkit, catálogo firmado y pruebas de rendimiento.
