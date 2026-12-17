@@ -7,12 +7,27 @@ import sys
 import shutil
 import gi
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, GLib
+from gi.repository import Gtk, GLib, Gdk
+
+def load_brand():
+    for path in (Path(__file__).resolve().parents[1]/'branding/fp360.css',Path('/usr/share/fp360/branding/fp360.css')):
+        if path.is_file():
+            try:
+                provider=Gtk.CssProvider()
+                provider.load_from_path(str(path))
+                Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+                return True
+            except GLib.Error:
+                return False
+    return False
+
+
 
 class Welcome(Gtk.Window):
     def __init__(self):
         super().__init__(title="Centro de Bienvenida FP360")
         self.set_default_size(700, 500)
+        self.brand_loaded=load_brand()
         self.set_border_width(24)
         self.connect("destroy", self.close_window)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
@@ -20,6 +35,7 @@ class Welcome(Gtk.Window):
         title = Gtk.Label()
         title.set_markup("<span size='xx-large' weight='bold'>Bienvenido a FP360 OS</span>")
         title.set_xalign(0)
+        title.get_style_context().add_class('fp360-header')
         box.pack_start(title, False, False, 0)
         intro = Gtk.Label(label="Tu entorno educativo, sencillo y ligero.")
         intro.set_xalign(0)
@@ -29,13 +45,14 @@ class Welcome(Gtk.Window):
         self.status.set_line_wrap(True)
         box.pack_start(self.status, False, False, 0)
         self.diagnostic = Gtk.Button(label="Diagnosticar este equipo")
+        self.diagnostic.get_style_context().add_class("fp360-primary")
         self.diagnostic.connect("clicked", self.diagnose)
         box.pack_start(self.diagnostic, False, False, 0)
         self.center_button = Gtk.Button(label="Centro de administración y rendimiento")
         self.center_button.connect("clicked", self.open_center)
         self.center_button.set_sensitive(Path(__file__).with_name("system-center.py").is_file())
         box.pack_start(self.center_button, False, False, 0)
-        software=Gtk.Button(label="Centro de aplicaciones")
+        software=Gtk.Button(label="FP360 Store · Centro de aplicaciones")
         software.set_sensitive(Path(__file__).with_name("software-center.py").is_file())
         software.connect("clicked",self.open_software)
         box.pack_start(software,False,False,0)
@@ -64,13 +81,13 @@ class Welcome(Gtk.Window):
         try:
             subprocess.Popen([sys.executable,str(Path(__file__).with_name("software-center.py"))],start_new_session=True)
         except OSError as exc:
-            self.status.set_text("No se pudo abrir Software Center: "+str(exc))
+            self.status.set_text("No se pudo abrir FP360 Store: "+str(exc))
 
     def open_center(self,button):
         try:
             subprocess.Popen([sys.executable,str(Path(__file__).with_name("system-center.py"))],start_new_session=True)
         except OSError as exc:
-            self.status.set_text("No se pudo abrir System Center: "+str(exc))
+            self.status.set_text("No se pudo abrir el centro de administración: "+str(exc))
 
     def launch(self, button, executable):
         try:
