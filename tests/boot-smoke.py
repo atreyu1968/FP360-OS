@@ -94,14 +94,19 @@ def run(iso, out, firmware, timeout):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("iso", type=Path)
-    parser.add_argument("--out", type=Path, default=Path("dist/boot-tests"))
+    parser.add_argument("--out", type=Path, default=Path("boot-evidence"))
     parser.add_argument("--timeout", type=int, default=480)
     args = parser.parse_args()
     iso = args.iso.resolve(strict=True)
     if not iso.is_file():
         parser.error("ISO must be a file")
     out = args.out.resolve()
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=out):
+            pass
+    except OSError as exc:
+        parser.error(f"Cannot write evidence directory {out}: {exc}")
     results = []
     for firmware in ("bios", "uefi"):
         try:

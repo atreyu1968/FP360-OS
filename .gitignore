@@ -2,3 +2,6 @@
 /dist/
 *.iso
 *.log
+
+/boot-evidence/
+__pycache__/

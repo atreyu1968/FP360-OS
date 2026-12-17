@@ -29,6 +29,7 @@ jobs:
           PROFILE: ${{ inputs.profile || 'lite' }}
         run: |
           case "$PROFILE" in lite|education|studio) ;; *) exit 2;; esac
+          mkdir -p dist
           docker run --rm --privileged -e PROFILE -v "$PWD:/src" -w /src debian:13 bash -ec '
             export DEBIAN_FRONTEND=noninteractive
             sed -i "s/^Components: main$/Components: main contrib non-free-firmware/" /etc/apt/sources.list.d/debian.sources
@@ -47,23 +48,25 @@ jobs:
             dist/*.packages
             dist/*.boot-report.txt
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
       - name: Install QEMU and OVMF
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf
       - name: Boot candidate in BIOS and UEFI
         run: |
+          mkdir -p boot-evidence
+          test -w boot-evidence
           shopt -s nullglob
           images=(dist/*.iso)
           test "${#images[@]}" -eq 1
-          python3 tests/boot-smoke.py "${images[0]}"
+          python3 tests/boot-smoke.py "${images[0]}" --out boot-evidence
       - name: Upload boot evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: boot-evidence
-          path: dist/boot-tests/
+          path: boot-evidence/
           if-no-files-found: ignore
       - name: Upload build log
         if: always()

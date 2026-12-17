@@ -1,5 +1,12 @@
 # Historial de desarrollo
 
+## 0.1.0-alpha.4 — 2026-12-17
+- Alpha.2 (run 50046702933) y Alpha.3 (run 50047196620): ISO generadas y subidas correctamente.
+- Alpha.3: el test QEMU abortó antes de iniciar la VM por PermissionError al crear dist/boot-tests, directorio padre creado por root dentro del contenedor.
+- Se crea dist desde el runner antes del contenedor y las evidencias QEMU se guardan en boot-evidence, fuera de dist.
+- Se valida la escritura de evidencias antes de ejecutar QEMU; retención de candidatas 14 días si la política del repositorio lo permite.
+- No se ha confirmado todavía ningún arranque.
+
 ## 0.1.0-alpha.3 — 2026-12-17
 - Añade pruebas automáticas de arranque real en QEMU con BIOS y UEFI.
 - Sonda de sesión gráfica limitada a Live y a la máquina CI identificada por SMBIOS.
