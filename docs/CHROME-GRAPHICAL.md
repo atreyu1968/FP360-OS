@@ -1,0 +1,2 @@
+# Laboratorio gráfico Chrome
+Prueba en Debian 13 desechable con Xvfb, usuario sin privilegios y Chrome headless. No se usa --no-sandbox ni se relajan las restricciones del contenedor. Si el entorno impide el sandbox, la prueba debe fallar y trasladarse a una VM; no se considera fallo de compatibilidad de FP360 por sí solo. Comprueba DOM y JavaScript local, no escritorio visible ni estado interno de todas las capas del sandbox. Pendiente ejecución.
