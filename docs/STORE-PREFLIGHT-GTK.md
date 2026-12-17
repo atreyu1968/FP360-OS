@@ -1,0 +1,2 @@
+# Integración GTK 0.18
+Botón Comprobación integral, requiere /etc/fp360/store-policy.json y componente disponible. Sin política no ejecuta consulta. Muestra JSON y resultado sin habilitar instalación. Prueba gráfica de ausencia de selección; camino positivo GTK pendiente. No se distribuye política ni dependencias nuevas todavía. Integración CLI Debian superada 50163805684. La política no constituye frontera de seguridad.

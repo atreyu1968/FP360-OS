@@ -47,4 +47,7 @@ loop.run()
 assert w.proc is None
 assert w.status.get_text()=="Permisos consultados. Instalación real no habilitada.",w.status.get_text()
 assert "No autoriza ninguna transacción" in buf.get_text(buf.get_start_iter(),buf.get_end_iter(),True)
+w.tree.get_selection().unselect_all()
+w.preflight_button.emit("clicked")
+assert w.status.get_text()=="Seleccione un paquete."
 w.destroy()

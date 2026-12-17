@@ -73,6 +73,9 @@ class Center(Gtk.Window):
         self.authorization=Gtk.Button(label="Consultar permisos")
         self.authorization.connect("clicked",lambda *_:self.start([sys.executable,str(Path(__file__).with_name("store-authorization.py"))],"authorization"))
         buttons.pack_start(self.authorization,False,False,0)
+        self.preflight_button=Gtk.Button(label="Comprobación integral")
+        self.preflight_button.connect("clicked",self.preflight)
+        box.pack_start(self.preflight_button,False,False,0)
         self.output=Gtk.TextView(editable=False,monospace=True,wrap_mode=Gtk.WrapMode.WORD_CHAR)
         scroll2=Gtk.ScrolledWindow()
         scroll2.set_min_content_height(150)
@@ -111,6 +114,19 @@ class Center(Gtk.Window):
         package=model[it][0]
         simulation_args(package)
         self.start([sys.executable,str(Path(__file__).with_name("store-transaction-preview.py")),package],"preview")
+    def preflight(self,*args):
+        model,it=self.tree.get_selection().get_selected()
+        if it is None:
+            self.status.set_text("Seleccione un paquete.")
+            return
+        policy=Path("/etc/fp360/store-policy.json")
+        script=Path(__file__).with_name("store-preflight.py")
+        if not policy.is_file() or not script.is_file():
+            self.status.set_text("Comprobación no disponible: falta política administrativa o componente.")
+            return
+        package=model[it][0]
+        simulation_args(package)
+        self.start([sys.executable,str(script),package,str(policy)],"preflight")
     def start(self,args,kind):
         self.generation+=1
         g=self.generation
@@ -141,6 +157,13 @@ class Center(Gtk.Window):
                 for e in data["entries"]:
                     self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])
                 self.status.set_text("Catálogo local consultado.")
+            elif kind=="preflight":
+                data=json.loads(out)
+                if data.get("schema")!="fp360.preflight.v1" or data.get("applied") is not False or data.get("installation_enabled") is not False:
+                    raise ValueError("Informe integral inválido")
+                passed=proc.get_successful() and data.get("preflight_passed") is True
+                self.output.get_buffer().set_text(json.dumps(data,ensure_ascii=False,indent=2))
+                self.status.set_text(("Revisión favorable" if passed else "Revisión rechazada")+". Instalación real no habilitada.")
             elif kind=="preview":
                 data=json.loads(out)
                 if data.get("schema")!="fp360.transaction-preview.v1" or data.get("applied") is not False or data.get("installation_enabled") is not False:
