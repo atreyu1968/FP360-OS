@@ -1,0 +1,29 @@
+name: GTK corporate style smoke test
+on:
+  push:
+    paths:
+      - branding/fp360.css
+      - branding/gtk-preview.py
+      - .github/workflows/gtk-brand.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-3.0 xvfb xauth
+      - run: |
+          xvfb-run -a /usr/bin/python3 - <<'PY'
+          import runpy
+          from gi.repository import GLib
+          m=runpy.run_path("branding/gtk-preview.py")
+          w=m["build"]()
+          w.show_all()
+          from gi.repository import Gtk
+          GLib.timeout_add(500,Gtk.main_quit)
+          Gtk.main()
+          assert w.get_visible()
+          w.destroy()
+          PY

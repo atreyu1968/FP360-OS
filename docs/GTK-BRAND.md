@@ -1,0 +1,2 @@
+# Estilos GTK3 corporativos
+Vista previa independiente: /usr/bin/python3 branding/gtk-preview.py. Requiere python3-gi y gir1.2-gtk-3.0. Carga CSS a nivel de aplicación, no modifica el tema global ni preferencias. CI Xvfb comprueba carga y creación de ventana, no contraste visual, accesibilidad completa ni rendimiento. No integrado todavía en Store ni System Center. El logotipo original sigue pendiente.
