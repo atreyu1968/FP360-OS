@@ -10,6 +10,7 @@ for i in $(seq 1 30); do
   if busctl --system --no-pager list | grep -q '^org.freedesktop.PackageKit '; then break; fi
   sleep 1
 done
+python3 -c 'import gi; gi.require_version("PackageKitGlib","1.0"); from gi.repository import PackageKitGlib as Pk; print(Pk.Client.resolve.__doc__)'
 version=$(apt-cache policy libreoffice-writer | awk '/Candidate:/ {print $2; exit}')
 dpkg-query -W >/tmp/before
 timeout 90 python3 /src/tools/store-resolve.py libreoffice-writer "$version" amd64 >/tmp/result

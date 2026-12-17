@@ -19,7 +19,7 @@ def resolve(package,version,architecture):
     if package not in {p for p,_,_ in catalog.CATALOG}:
         raise ValueError("Paquete fuera del catálogo")
     client=Pk.Client.new()
-    results=client.resolve(0,[package],None,None,None)
+    results=client.resolve(0,[package],None,lambda *_: None,None)
     error=results.get_error_code()
     if error is not None:
         raise ValueError(error.get_details())
