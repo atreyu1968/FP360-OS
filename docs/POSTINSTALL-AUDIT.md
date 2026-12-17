@@ -1,0 +1,2 @@
+# Auditoría posterior a instalación
+Ejecutar tools/postinstall-audit.py como usuario normal desde XFCE. Comprueba sesión, locale, zona horaria, presencia de ejecutables y estado de NetworkManager. La zona Canarias es objetivo del perfil educativo inicial, no obligación universal. No prueba permisos administrativos, Internet, ejecución de aplicaciones ni persistencia. No modifica configuración. Pruebas unitarias simuladas; ejecución real pendiente.
