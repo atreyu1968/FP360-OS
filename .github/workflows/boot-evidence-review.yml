@@ -1,0 +1,30 @@
+name: Review Alpha 8 boot evidence
+on:
+  push:
+    paths:
+      - .github/workflows/boot-evidence-review.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: boot-evidence
+          run-id: 50160479650
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Print bounded diagnostic logs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in sorted(Path("evidence").rglob("*")):
+              if not p.is_file(): continue
+              print(f"FILE {p} ({p.stat().st_size} bytes)")
+              if p.suffix.lower() not in (".log",".txt",".json"): continue
+              data=p.read_text(errors="replace").splitlines()
+              print("\n".join(data[-450:]))
+          PY
