@@ -1,0 +1,20 @@
+name: XFCE theme staging
+on:
+  push:
+    paths:
+      - branding/xfce/**
+      - .github/workflows/xfce-theme.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          stage=$(mktemp -d)
+          cp -a live/config/includes.chroot/. "$stage/"
+          bash branding/xfce/stage-theme.sh "$stage"
+          python3 -c 'import sys,xml.etree.ElementTree as E; r=E.parse(sys.argv[1]); assert r.find(".//property[@name=\x27ThemeName\x27]").get("value")=="Adwaita"' "$stage/etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+          if bash branding/xfce/stage-theme.sh "$stage"; then exit 1; fi
