@@ -6,7 +6,20 @@ from pathlib import Path
 import sys
 import gi
 gi.require_version("Gtk","3.0")
-from gi.repository import Gtk,Gio,GLib
+from gi.repository import Gtk,Gio,GLib,Gdk
+
+def load_brand():
+    for path in (Path(__file__).resolve().parents[1]/'branding/fp360.css',Path('/usr/share/fp360/branding/fp360.css')):
+        if path.is_file():
+            try:
+                provider=Gtk.CssProvider()
+                provider.load_from_path(str(path))
+                Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),provider,Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+                return True
+            except GLib.Error:
+                return False
+    return False
+
 spec=importlib.util.spec_from_file_location("catalog",Path(__file__).with_name("software-catalog.py"))
 catalog=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catalog)
@@ -24,12 +37,16 @@ class Center(Gtk.Window):
     def __init__(self):
         super().__init__(title="FP360 Store")
         self.set_default_size(850,600)
+        self.brand_loaded=load_brand()
         self.proc=None
         self.entries={}
         self.generation=0
         box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
         box.set_border_width(12)
         self.add(box)
+        header=Gtk.Label(label='FP360 Store · Centro de aplicaciones')
+        header.get_style_context().add_class('fp360-header')
+        box.pack_start(header,False,False,0)
         self.status=Gtk.Label(label="Catálogo local. No instala ni elimina paquetes.")
         box.pack_start(self.status,False,False,0)
         self.store=Gtk.ListStore(str,str,str,str,str)
@@ -62,6 +79,7 @@ class Center(Gtk.Window):
         buttons=Gtk.Box(spacing=8)
         box.pack_start(buttons,False,False,0)
         refresh=Gtk.Button(label="Consultar catálogo")
+        refresh.get_style_context().add_class("fp360-primary")
         refresh.connect("clicked",lambda *_:self.refresh())
         buttons.pack_start(refresh,False,False,0)
         simulate=Gtk.Button(label="Simular instalación")
