@@ -67,6 +67,9 @@ class Center(Gtk.Window):
         simulate=Gtk.Button(label="Simular instalación")
         simulate.connect("clicked",self.simulate)
         buttons.pack_start(simulate,False,False,0)
+        authorization=Gtk.Button(label="Consultar permisos")
+        authorization.connect("clicked",lambda *_:self.start([sys.executable,str(Path(__file__).with_name("store-authorization.py"))],"authorization"))
+        buttons.pack_start(authorization,False,False,0)
         self.output=Gtk.TextView(editable=False,monospace=True,wrap_mode=Gtk.WrapMode.WORD_CHAR)
         scroll2=Gtk.ScrolledWindow()
         scroll2.set_min_content_height(150)
@@ -127,6 +130,13 @@ class Center(Gtk.Window):
                 for e in data["entries"]:
                     self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])
                 self.status.set_text("Catálogo local consultado.")
+            elif kind=="authorization":
+                data=json.loads(out)
+                if not ok or not proc.get_successful() or data.get("schema")!="fp360.store-authorization.v1" or data.get("applied") is not False or data.get("installation_enabled") is not False:
+                    raise ValueError("Informe de autorización inválido")
+                labels={"authorized":"Autorización previa detectada","denied":"Acceso denegado","authentication-required":"Se requiere autenticación administrativa","unavailable":"Servicio no disponible"}
+                self.output.get_buffer().set_text(labels[data["state"]]+"\nConsulta informativa. No autoriza ninguna transacción ni instala software.")
+                self.status.set_text("Permisos consultados. Instalación real no habilitada.")
             elif kind=="plan" and out:
                 data=json.loads(out)
                 if data.get("schema")!="fp360.install-plan.v1" or data.get("applied") is not False:
