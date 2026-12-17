@@ -1,0 +1,2 @@
+# Diagnóstico de autorización
+Laboratorio D-Bus Debian 13 50185320682 superado. El adaptador distingue authorized, denied, invalid-sender, invalid-response y unavailable. Solo authorized permite resultado booleano positivo; no habilita instalación. El método público D-Bus conserva su contrato booleano; los estados son internos. Pruebas simuladas pendientes; todavía falta verificar denegación explícita real y autorización positiva en sesión activa.

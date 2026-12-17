@@ -2,14 +2,19 @@
 """D-Bus authorization adapter. Never executes package transactions."""
 import re
 ACTION="org.fp360.store.install"
-def authorize(sender,check):
+def authorization_state(sender,check):
     # sender must originate from the server-side D-Bus method metadata.
     if not isinstance(sender,str) or not re.fullmatch(r":[0-9]+(?:\.[0-9]+)+",sender):
-        return False
+        return "invalid-sender"
     try:
-        return check(sender,ACTION) is True
+        value=check(sender,ACTION)
+        if value is True: return "authorized"
+        if value is False: return "denied"
+        return "invalid-response"
     except Exception:
-        return False
+        return "unavailable"
+def authorize(sender,check):
+    return authorization_state(sender,check)=="authorized"
 def check_polkit(sender,action):
     import dbus
     bus=dbus.SystemBus()
@@ -18,4 +23,5 @@ def check_polkit(sender,action):
     authorized,challenge,details=authority.CheckAuthorization(subject,action,dbus.Dictionary({},signature="ss"),dbus.UInt32(1),"",timeout=120)
     return bool(authorized)
 def review_authorization(sender,check=check_polkit):
-    return {"authorized":authorize(sender,check),"installation_enabled":False,"applied":False}
+    state=authorization_state(sender,check)
+    return {"authorized":state=="authorized","state":state,"installation_enabled":False,"applied":False}

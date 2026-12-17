@@ -1,0 +1,13 @@
+name: Store authorization diagnostic checks
+on:
+  push:
+    paths:
+      - tools/store-bus-auth.py
+      - quality/test_store_bus_auth_states.py
+      - .github/workflows/store-auth-states.yml
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p 'test_store_bus_auth*.py'
