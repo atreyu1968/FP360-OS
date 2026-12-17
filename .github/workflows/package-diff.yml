@@ -1,0 +1,16 @@
+name: Package version comparison
+on:
+  push:
+    paths:
+      - tools/package-diff.py
+      - quality/test_package_diff.py
+      - .github/workflows/package-diff.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_package_diff.py
