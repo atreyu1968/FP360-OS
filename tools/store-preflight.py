@@ -39,9 +39,15 @@ def run(package,policy,origin_fn,resolve_fn,admit_fn,preview_fn):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("package")
-    p.add_argument("policy")
+    p.add_argument("policy",nargs="?",help="Explicit laboratory fixture; never authorizes installation")
     a=p.parse_args()
-    with open(a.policy) as f: policy=json.load(f)
+    if a.policy:
+        with open(a.policy) as f: policy=json.load(f)
+    else:
+        try: policy=load("store-policy").read_policy()
+        except (OSError,ValueError) as exc:
+            print(json.dumps({"schema":"fp360.preflight.v1","package":a.package,"applied":False,"installation_enabled":False,"preflight_passed":False,"checks":{},"error":str(exc)}))
+            raise SystemExit(1)
     result=run(a.package,policy,load("store-origin").inspect,load("store-resolve").resolve,
                load("store-admission").assess,load("store-transaction-preview").preview)
     print(json.dumps(result,indent=2))

@@ -1,0 +1,2 @@
+# Integración 0.20
+GTK llama al preflight sin ruta de política; CLI usa lector seguro por defecto. Se conserva argumento explícito únicamente para laboratorio, sin privilegios ni autorización. Ausencia o rechazo de política produce informe negativo. Tools alpha9 incluye lector. No se crea política por defecto. Pruebas previas 50164479391 y 50164278302 superadas. Nueva integración y empaquetado pendientes de CI.

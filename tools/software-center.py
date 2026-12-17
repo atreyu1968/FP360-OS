@@ -126,7 +126,7 @@ class Center(Gtk.Window):
             return
         package=model[it][0]
         simulation_args(package)
-        self.start([sys.executable,str(script),package,str(policy)],"preflight")
+        self.start([sys.executable,str(script),package],"preflight")
     def start(self,args,kind):
         self.generation+=1
         g=self.generation
