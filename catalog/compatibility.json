@@ -9,7 +9,7 @@
         "build": "passed",
         "install": "passed",
         "remove": "passed",
-        "graphical": "pending",
+        "graphical": "passed",
         "functional": "pending",
         "persistence": "pending",
         "performance": "pending",
