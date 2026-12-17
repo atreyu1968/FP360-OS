@@ -1,0 +1,16 @@
+name: Branding asset checks
+on:
+  push:
+    paths:
+      - branding/**
+      - quality/test_branding.py
+      - .github/workflows/branding.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_branding.py
