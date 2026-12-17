@@ -1,0 +1,2 @@
+# Verificación conjunta
+python3 tools/verify-signed-iso.py imagen.iso imagen.sha256 firma.asc clave-confiable.gpg. Requiere Python 3 y gpgv. Verifica primero firma sobre copia temporal del manifiesto y luego SHA256 de ISO contra esa misma copia. La confianza depende del llavero suministrado por el usuario, que debe obtenerse por canal independiente. No instala ni modifica ISO. No existe aún clave oficial. Pruebas con datos ficticios pendientes.

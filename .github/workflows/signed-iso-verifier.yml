@@ -1,0 +1,16 @@
+name: Combined signed ISO verification
+on:
+  push:
+    paths:
+      - tools/verify-signed-iso.py
+      - quality/test_signed_iso.sh
+      - .github/workflows/signed-iso-verifier.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash quality/test_signed_iso.sh
