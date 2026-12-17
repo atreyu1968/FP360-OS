@@ -1,0 +1,13 @@
+name: Chrome catalog checks
+on:
+  push:
+    paths:
+      - tools/software-catalog.py
+      - quality/test_chrome_catalog.py
+      - .github/workflows/chrome-catalog.yml
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_chrome_catalog.py

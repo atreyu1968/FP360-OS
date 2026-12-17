@@ -109,6 +109,8 @@ class Center(Gtk.Window):
         for key,label in [("Description","Descripción"),("Description-en","Descripción (inglés)"),("Architecture","Arquitectura"),("Installed-Size","Tamaño instalado (KiB, sin dependencias)"),("Size","Descarga (bytes, sin dependencias)"),("Homepage","Web declarada"),("Section","Sección")]:
             if key in fields: lines.append(label+": "+fields[key])
         lines.extend(["Fuente: índice APT local; origen de confianza no verificado aquí.","Licencia y requisitos de hardware: pendientes de verificación."])
+        if model[it][0]=="google-chrome-stable":
+            lines.extend(["Navegador preferente. Software propietario.","Requiere repositorio oficial verificado y autorización administrativa.","La tienda todavía no instala ni configura el repositorio."])
         self.output.get_buffer().set_text("\n".join(lines))
     def visible(self,model,it,*args):
         p,n,c,installed,candidate=model[it]
