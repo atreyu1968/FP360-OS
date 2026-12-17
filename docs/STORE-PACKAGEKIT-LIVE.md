@@ -1,0 +1,2 @@
+# Ensayo de integración PackageKit
+Contenedor Debian 13 desechable con bus de sistema y daemon PackageKit reales. Comprueba sonda D-Bus y resolución de libreoffice-writer mediante pkcon, compara inventario dpkg antes y después. No instala la aplicación ni prueba autorización Polkit de usuario de escritorio. El contenedor puede presentar limitaciones de servicios respecto a una VM. Pendiente resultado CI y prueba posterior en VM con sesión no privilegiada.
