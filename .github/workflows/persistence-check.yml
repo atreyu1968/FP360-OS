@@ -1,0 +1,16 @@
+name: Installed persistence unit checks
+on:
+  push:
+    paths:
+      - tools/persistence-check.py
+      - quality/test_persistence_check.py
+      - .github/workflows/persistence-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_persistence_check.py
