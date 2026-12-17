@@ -1,0 +1,28 @@
+name: Prepare isolated installation laboratory
+on:
+  push:
+    paths:
+      - tests/prepare-install-lab.sh
+      - .github/workflows/install-lab.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qemu-utils
+      - run: |
+          bash tests/prepare-install-lab.sh lab
+          python3 - <<'PY'
+          import json
+          for name in ("bios","uefi"):
+              d=json.load(open(f"lab/{name}.json"))
+              assert d["format"]=="qcow2"
+              assert d["virtual-size"]==32*1024**3
+              assert not d.get("backing-filename")
+          PY
+          sha256sum lab/*.qcow2 > before
+          if bash tests/prepare-install-lab.sh lab; then exit 1; fi
+          sha256sum -c before
