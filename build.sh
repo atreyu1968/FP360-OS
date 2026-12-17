@@ -14,8 +14,8 @@ mkdir -p "$root/.build" "$root/dist"
 work="$(mktemp -d "$root/.build/$profile.XXXXXXXX")"
 echo "Directorio de trabajo: $work"
 cd "$work"
-lb config --mode debian --distribution trixie --architectures amd64 \
-  --binary-images iso-hybrid --archive-areas "main contrib non-free-firmware" \
+lb config --mode debian --distribution trixie --architecture amd64 \
+  --binary-image iso-hybrid --bootloaders 'syslinux grub-efi' --archive-areas "main contrib non-free-firmware" \
   --debian-installer live --debian-installer-gui true \
   --apt-recommends false --security true --updates true \
   --bootappend-live "boot=live components locales=es_ES.UTF-8 keyboard-layouts=es timezone=Atlantic/Canary" \
