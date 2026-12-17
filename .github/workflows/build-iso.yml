@@ -34,7 +34,7 @@ jobs:
             export DEBIAN_FRONTEND=noninteractive
             sed -i "s/^Components: main$/Components: main contrib non-free-firmware/" /etc/apt/sources.list.d/debian.sources
             apt-get update
-            apt-get install -y --no-install-recommends live-build debootstrap xorriso squashfs-tools ca-certificates
+            apt-get install -y --no-install-recommends live-build debootstrap xorriso squashfs-tools ca-certificates python3
             bash tests/check-packages.sh "$PROFILE"
             bash build.sh "$PROFILE"
           '

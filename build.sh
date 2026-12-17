@@ -7,7 +7,7 @@ case "$profile" in lite|education|studio) ;; *) echo "Perfil no válido" >&2; ex
 [[ "$(dpkg --print-architecture)" == amd64 ]] || { echo "Se requiere amd64" >&2; exit 1; }
 . /etc/os-release
 [[ "$ID" == debian && "$VERSION_CODENAME" == trixie ]] || { echo "Se requiere Debian 13 Trixie" >&2; exit 1; }
-for cmd in lb debootstrap xorriso mksquashfs; do command -v "$cmd" >/dev/null || { echo "Falta $cmd" >&2; exit 1; }; done
+for cmd in lb debootstrap xorriso mksquashfs python3; do command -v "$cmd" >/dev/null || { echo "Falta $cmd" >&2; exit 1; }; done
 version="$(cat "$root/VERSION")"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[-a-zA-Z0-9.]*$ ]] || exit 2
 mkdir -p "$root/.build" "$root/dist"
@@ -24,6 +24,9 @@ lb config --mode debian --distribution trixie --architecture amd64 \
   --iso-volume "FP360_OS_0_1" --firmware-chroot true --firmware-binary true
 cp -a "$root/live/config/." config/
 bash "$root/branding/stage-login.sh" config/includes.chroot
+python3 "$root/branding/xfce/stage-discovered-menu.py" config/includes.chroot
+menu_configs=(config/includes.chroot/etc/skel/.config/xfce4/panel/whiskermenu-*.rc)
+for menu_config in "${menu_configs[@]}"; do test -f "$menu_config"; done
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
 # Build the native tools from the same checked-out source as the ISO.
 bash "$root/packaging/build-tools.sh" 0.1.0~alpha10
@@ -46,6 +49,10 @@ done
 unsquashfs -cat "$verify/filesystem.squashfs" usr/share/fp360-tools/software-center.py > /dev/null
 for asset in usr/share/backgrounds/fp360/fp360-corporate.svg etc/lightdm/lightdm-gtk-greeter.conf.d/60-fp360-brand.conf usr/share/fp360/branding/palette.json usr/share/fp360/branding/fp360.css; do
   unsquashfs -cat "$verify/filesystem.squashfs" "$asset" > /dev/null
+done
+unsquashfs -cat "$verify/filesystem.squashfs" usr/share/pixmaps/fp360-menu.svg > /dev/null
+for menu_config in "${menu_configs[@]}"; do
+  unsquashfs -cat "$verify/filesystem.squashfs" "${menu_config#config/includes.chroot/}" > /dev/null
 done
 rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"
