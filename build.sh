@@ -25,6 +25,8 @@ lb config --mode debian --distribution trixie --architecture amd64 \
 cp -a "$root/live/config/." config/
 bash "$root/branding/stage-login.sh" config/includes.chroot
 python3 "$root/branding/xfce/stage-discovered-menu.py" config/includes.chroot
+python3 "$root/branding/xfce/stage-launchers.py" config/includes.chroot
+bash "$root/branding/xfce/stage-theme.sh" config/includes.chroot
 menu_configs=(config/includes.chroot/etc/skel/.config/xfce4/panel/whiskermenu-*.rc)
 for menu_config in "${menu_configs[@]}"; do test -f "$menu_config"; done
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
@@ -53,6 +55,12 @@ done
 unsquashfs -cat "$verify/filesystem.squashfs" usr/share/pixmaps/fp360-menu.svg > /dev/null
 for menu_config in "${menu_configs[@]}"; do
   unsquashfs -cat "$verify/filesystem.squashfs" "${menu_config#config/includes.chroot/}" > /dev/null
+done
+for asset in etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml; do
+  unsquashfs -cat "$verify/filesystem.squashfs" "$asset" > /dev/null
+done
+for id in 8 9 10; do
+  unsquashfs -cat "$verify/filesystem.squashfs" "etc/skel/.config/xfce4/panel/launcher-$id/fp360-$id.desktop" > /dev/null
 done
 rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"

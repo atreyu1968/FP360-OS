@@ -1,0 +1,2 @@
+# Alpha 13
+Consolida menú, lanzadores nativos y valores predeterminados GTK. Verifica los archivos en squashfs. Mantiene el inicializador anterior de fondo hasta identificarlo y sustituirlo con seguridad. No incluye instalación permanente validada, logo original ni pruebas visuales. Alpha 11 fue cancelada en cola por concurrencia de GitHub Actions; no se considera validada. Alpha 12 en ejecución al preparar esta revisión.
