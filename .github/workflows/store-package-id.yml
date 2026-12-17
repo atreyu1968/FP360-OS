@@ -1,0 +1,16 @@
+name: Store package identifier checks
+on:
+  push:
+    paths:
+      - tools/store-package-id.py
+      - quality/test_store_package_id.py
+      - .github/workflows/store-package-id.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_package_id.py
