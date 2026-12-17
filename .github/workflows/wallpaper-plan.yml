@@ -1,0 +1,16 @@
+name: XFCE wallpaper plan
+on:
+  push:
+    paths:
+      - branding/xfce/wallpaper-plan.py
+      - quality/test_wallpaper_plan.py
+      - .github/workflows/wallpaper-plan.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_wallpaper_plan.py
