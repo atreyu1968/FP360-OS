@@ -48,6 +48,23 @@ jobs:
             dist/*.boot-report.txt
           if-no-files-found: error
           retention-days: 7
+      - name: Install QEMU and OVMF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf
+      - name: Boot candidate in BIOS and UEFI
+        run: |
+          shopt -s nullglob
+          images=(dist/*.iso)
+          test "${#images[@]}" -eq 1
+          python3 tests/boot-smoke.py "${images[0]}"
+      - name: Upload boot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-evidence
+          path: dist/boot-tests/
+          if-no-files-found: ignore
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4

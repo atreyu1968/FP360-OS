@@ -1,0 +1,12 @@
+[Unit]
+Description=FP360 OS live graphical boot probe (CI only)
+ConditionKernelCommandLine=boot=live
+After=display-manager.service
+
+[Service]
+Type=simple
+ExecStart=/bin/sh /usr/local/share/fp360/ci-boot-probe.sh
+TimeoutStopSec=5
+
+[Install]
+WantedBy=graphical.target

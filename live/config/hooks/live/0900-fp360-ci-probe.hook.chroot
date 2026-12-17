@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+systemctl enable fp360-ci-boot-probe.service

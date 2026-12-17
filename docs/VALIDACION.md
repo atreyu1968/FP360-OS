@@ -16,3 +16,7 @@ La fase 0.1 es experimental. No instalar en equipos con datos sin copia de segur
 Matriz: 2, 4 y 8 GB RAM; disco HDD y SSD; BIOS/UEFI. Medir tres ejecuciones, registrar mediana, versión y hardware. Objetivo Lite en reposo: <=650 MiB de RAM usada (MemTotal-MemAvailable), no garantía. Medir también ofimática con documento real y navegador con tres pestañas. No certificar equipos con 2 GB sin evidencia.
 
 La construcción usa paquetes actuales de Trixie: es repetible como proceso, no necesariamente reproducible bit a bit. Para una publicación estable se fijarán versiones o snapshot, se generará SBOM, se revisarán licencias y se firmará el manifiesto.
+
+## Prueba automatizada QEMU (Alpha.3)
+
+`python3 tests/boot-smoke.py dist/<imagen>.iso` ejecuta BIOS y UEFI en máquinas sin disco ni red, 2 vCPU y 3072 MiB. Requiere qemu-system-x86 y ovmf. Solo declara éxito si la sonda de la sesión Live detecta LightDM, xfce4-session, xfce4-panel y xfdesktop activos, con procesos XFCE de un usuario no root. La sonda no habilita login ni consola remota; solo emite un marcador por serie si el producto SMBIOS es FP360-CI. La prueba no acredita instalación, Secure Boot, persistencia, experiencia gráfica completa ni rendimiento en hardware real. Se guardan resultados y capturas si QMP está disponible. Las ISO subidas antes de esta prueba son candidatas, no versiones certificadas.
