@@ -1,0 +1,52 @@
+name: Build FP360 OS Alpha
+on:
+  push:
+    branches: [main]
+    paths: ['build.sh', 'live/**', 'profiles/**', 'VERSION', 'tests/**', '.github/workflows/build-iso.yml']
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        options: [lite, education, studio]
+        default: lite
+permissions:
+  contents: read
+concurrency:
+  group: fp360-iso-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static validation
+        run: bash tests/check-config.sh
+      - name: Build inside Debian 13 container
+        env:
+          PROFILE: ${{ inputs.profile || 'lite' }}
+        run: |
+          case "$PROFILE" in lite|education|studio) ;; *) exit 2;; esac
+          docker run --rm --privileged -e PROFILE -v "$PWD:/src" -w /src debian:13 bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends live-build debootstrap xorriso squashfs-tools ca-certificates
+            bash build.sh "$PROFILE"
+          '
+      - name: Upload ISO and verification metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: FP360-OS-${{ inputs.profile || 'lite' }}-amd64
+          path: |
+            dist/*.iso
+            dist/*.sha256
+            dist/*.packages
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: dist/*.log
+          if-no-files-found: ignore

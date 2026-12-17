@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1831"/><stop offset="1" stop-color="#174b74"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/><path d="M550 1080 Q1250 50 1920 120 V1080Z" fill="#287ca0" opacity=".23"/>
+<circle cx="1370" cy="450" r="118" fill="none" stroke="#81dcf8" stroke-width="14"/>
+<g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,sans-serif"><text x="1370" y="475" font-size="75" font-weight="bold">360</text><text x="1370" y="645" font-size="74" font-weight="bold">FP360 OS</text><text x="1370" y="700" font-size="27" letter-spacing="8">EDUCATION LINUX</text></g></svg>

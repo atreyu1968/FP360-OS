@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=FP360: fondo inicial
+Exec=/bin/sh /usr/local/share/fp360/first-session.sh
+OnlyShowIn=XFCE;
+NoDisplay=true

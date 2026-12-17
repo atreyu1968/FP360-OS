@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+root="$(cd -- "$(dirname -- "$0")" && pwd)"
+profile="${1:-lite}"
+case "$profile" in lite|education|studio) ;; *) echo "Perfil no válido" >&2; exit 2;; esac
+[[ $EUID -eq 0 ]] || { echo "Ejecute como root dentro de una VM Debian 13 dedicada." >&2; exit 1; }
+[[ "$(dpkg --print-architecture)" == amd64 ]] || { echo "Se requiere amd64" >&2; exit 1; }
+. /etc/os-release
+[[ "$ID" == debian && "$VERSION_CODENAME" == trixie ]] || { echo "Se requiere Debian 13 Trixie" >&2; exit 1; }
+for cmd in lb debootstrap xorriso mksquashfs; do command -v "$cmd" >/dev/null || { echo "Falta $cmd" >&2; exit 1; }; done
+version="$(cat "$root/VERSION")"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+[-a-zA-Z0-9.]*$ ]] || exit 2
+mkdir -p "$root/.build" "$root/dist"
+work="$(mktemp -d "$root/.build/$profile.XXXXXXXX")"
+echo "Directorio de trabajo: $work"
+cd "$work"
+lb config --mode debian --distribution trixie --architectures amd64 \
+  --binary-images iso-hybrid --archive-areas "main contrib non-free-firmware" \
+  --debian-installer live --debian-installer-gui true \
+  --apt-recommends false --security true --updates true \
+  --bootappend-live "boot=live components locales=es_ES.UTF-8 keyboard-layouts=es timezone=Atlantic/Canary" \
+  --bootappend-install "locale=es_ES.UTF-8 keyboard-configuration/xkb-keymap=es time/zone=Atlantic/Canary" \
+  --iso-application "FP360 OS Education Linux" --iso-publisher "FP360 OS" \
+  --iso-volume "FP360_OS_0_1" --firmware-chroot true --firmware-binary true
+cp -a "$root/live/config/." config/
+cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
+lb build 2>&1 | tee "$root/dist/build-$profile.log"
+shopt -s nullglob
+images=(*.iso)
+[[ ${#images[@]} -eq 1 && -s "${images[0]}" ]] || { echo "ISO ausente o ambigua" >&2; exit 1; }
+name="FP360-OS-$version-$profile-amd64"
+cp "${images[0]}" "$root/dist/$name.iso"
+manifests=(*.packages)
+if (( ${#manifests[@]} )); then cp "${manifests[0]}" "$root/dist/$name.packages"; fi
+cd "$root/dist"
+sha256sum "$name.iso" > "$name.sha256"
+sha256sum -c "$name.sha256"
+echo "ISO generada: $root/dist/$name.iso (arranque e instalación pendientes de prueba)"
