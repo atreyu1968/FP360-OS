@@ -1,0 +1,16 @@
+name: Chrome policy planning checks
+on:
+  push:
+    paths:
+      - tools/chrome-policy-plan.py
+      - quality/test_chrome_policy_plan.py
+      - .github/workflows/chrome-policy.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_chrome_policy_plan.py
