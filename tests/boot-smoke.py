@@ -61,7 +61,7 @@ def select_live(sockpath):
                             raise RuntimeError(str(reply["error"]))
                         break
 
-def run(iso, out, firmware, timeout):
+def run(iso, out, firmware, timeout, ram_mib=3072):
     serial = out / f"{firmware}.serial.log"
     serial.write_bytes(b"")
     error = out / f"{firmware}.qemu.log"
@@ -71,7 +71,7 @@ def run(iso, out, firmware, timeout):
         tmp = Path(tmp)
         qmp = tmp / "qmp.sock"
         cmd = ["qemu-system-x86_64", "-machine", "q35", "-accel", acceleration,
-               "-m", "3072", "-smp", "2", "-cdrom", str(iso), "-boot", "order=d",
+               "-m", str(ram_mib), "-smp", "2", "-cdrom", str(iso), "-boot", "order=d",
                "-nic", "none", "-display", "none", "-serial", f"file:{serial}",
                "-qmp", f"unix:{qmp},server=on,wait=off", "-monitor", "none",
                "-no-reboot", "-smbios", "type=1,product=FP360-CI"]
@@ -118,13 +118,14 @@ def run(iso, out, firmware, timeout):
                         proc.wait()
         return {"firmware": firmware, "result": result,
                 "seconds": round(time.monotonic()-start, 1),
-                "acceleration": acceleration, "ram_mib": 3072}
+                "acceleration": acceleration, "ram_mib": ram_mib}
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("iso", type=Path)
     parser.add_argument("--out", type=Path, default=Path("boot-evidence"))
     parser.add_argument("--timeout", type=int, default=720)
+    parser.add_argument("--ram-mib", type=int, choices=(2048,3072,4096,8192), default=3072)
     args = parser.parse_args()
     iso = args.iso.resolve(strict=True)
     if not iso.is_file():
@@ -139,7 +140,7 @@ def main():
     results = []
     for firmware in ("bios", "uefi"):
         try:
-            result = run(iso, out, firmware, args.timeout)
+            result = run(iso, out, firmware, args.timeout, args.ram_mib)
         except (OSError, RuntimeError) as exc:
             result = {"firmware": firmware, "result": "infrastructure-error", "detail": str(exc)}
         results.append(result)

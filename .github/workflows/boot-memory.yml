@@ -1,0 +1,16 @@
+name: Boot memory parameter checks
+on:
+  push:
+    paths:
+      - tests/boot-smoke.py
+      - quality/test_boot_memory.py
+      - .github/workflows/boot-memory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_boot_memory.py
