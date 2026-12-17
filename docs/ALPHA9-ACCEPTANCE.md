@@ -1,0 +1,2 @@
+# Alpha.9: aceptación Live
+Run 50170255907, job 154716290882, commit 3b1175318617bafaa1d9f8ca327a7e7535c0587e. BIOS pass 169.1 s; UEFI pass 171.1 s; TCG, 3072 MiB, 2 vCPU. Times include 45 s menu delay; not physical boot benchmarks. Evidence artifact 17169928483. ISO artifact 17170671904. User-setup correction followed by successful graphical probe. No visual inspection claimed. Permanent installation, Secure Boot, physical hardware and application tests pending.
