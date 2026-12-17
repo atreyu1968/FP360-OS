@@ -1,0 +1,15 @@
+name: Store systemd unit checks
+on:
+  push:
+    paths:
+      - security/fp360-store.service
+      - quality/test_store_unit.py
+      - .github/workflows/store-unit.yml
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_unit.py

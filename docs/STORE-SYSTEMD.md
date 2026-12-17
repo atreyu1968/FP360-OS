@@ -1,0 +1,2 @@
+# Unidad systemd de laboratorio
+Unidad propuesta no instalada ni habilitada. Solo autorización, sin ejecución APT. Directorio futuro /usr/lib/fp360 debe ser propiedad de root y no modificable por usuarios. Salida a journal, sistema de archivos protegido, sin capacidades Linux, solo sockets Unix. Sin sección Install ni activación automática. Prueba estructural únicamente; comprobar systemd real, acceso D-Bus y Polkit bajo restricciones antes de empaquetar. Persistencia y retención journal pendientes. No modificar configuración global de journald sin evaluación.

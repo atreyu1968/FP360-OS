@@ -1,0 +1,25 @@
+[Unit]
+Description=FP360 Store authorization laboratory
+After=dbus.service
+Requires=dbus.service
+
+[Service]
+Type=dbus
+BusName=org.fp360.Store
+ExecStart=/usr/bin/python3 -I /usr/lib/fp360/store-bus-service.py
+User=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=fp360-store
+TimeoutStartSec=30
