@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>FP360 OS</vendor>
+  <action id="org.fp360.store.install">
+    <description>Install an application through FP360 Store</description>
+    <description xml:lang="es">Instalar una aplicación mediante FP360 Store</description>
+    <message>Administrator authentication is required to install an application</message>
+    <message xml:lang="es">Se requiere autenticación administrativa para instalar una aplicación</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

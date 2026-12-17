@@ -1,0 +1,13 @@
+name: Store Polkit policy checks
+on:
+  push:
+    paths:
+      - security/org.fp360.store.policy
+      - quality/test_store_polkit.py
+      - .github/workflows/store-polkit.yml
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_polkit.py
