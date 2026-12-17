@@ -31,9 +31,9 @@ menu_configs=(config/includes.chroot/etc/skel/.config/xfce4/panel/whiskermenu-*.
 for menu_config in "${menu_configs[@]}"; do test -f "$menu_config"; done
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
 # Build the native tools from the same checked-out source as the ISO.
-bash "$root/packaging/build-tools.sh" 0.1.0~alpha10
+bash "$root/packaging/build-tools.sh" 0.1.0~alpha11
 mkdir -p config/packages.chroot
-install -m 644 "$root/packages/fp360-tools_0.1.0~alpha10_all.deb" config/packages.chroot/
+install -m 644 "$root/packages/fp360-tools_0.1.0~alpha11_all.deb" config/packages.chroot/
 lb build 2>&1 | tee "$root/dist/build-$profile.log"
 shopt -s nullglob
 images=(*.iso)
@@ -43,7 +43,7 @@ name="FP360-OS-$version-$profile-amd64"
 verify="$(mktemp -d "$work/verify.XXXXXXXX")"
 xorriso -osirrox on -indev "${images[0]}" -extract /live/filesystem.squashfs "$verify/filesystem.squashfs"
 unsquashfs -cat "$verify/filesystem.squashfs" var/lib/dpkg/status > "$verify/status"
-dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha10'
+dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha11'
 # Live autologin requires user-setup even when APT Recommends are disabled.
 for pkg in user-setup live-config live-config-systemd lightdm xfce4-session; do
   dpkg-query --admindir="$verify" -W -f='${Status}\n' "$pkg" | grep -Fx 'install ok installed'
@@ -61,6 +61,9 @@ for asset in etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml etc/xdg/xfce
 done
 for id in 8 9 10; do
   unsquashfs -cat "$verify/filesystem.squashfs" "etc/skel/.config/xfce4/panel/launcher-$id/fp360-$id.desktop" > /dev/null
+done
+for asset in browser-status.py chrome-install-plan.py chrome-policy-plan.py browser-default.py; do
+  unsquashfs -cat "$verify/filesystem.squashfs" "usr/share/fp360-tools/$asset" > /dev/null
 done
 rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"
