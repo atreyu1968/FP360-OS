@@ -41,7 +41,20 @@ def inspect(package,runner=query):
             value=line.split(":",1)[1].strip()
             candidate=value if value!="(none)" else None
     return {"installed_version":installed,"candidate_version":candidate,"status":"installed" if installed else "candidate" if candidate else "unknown" if rc is None or rc!=0 else "not-in-local-index"}
+def details(package,runner=query):
+    if package not in {p for p,_,_ in CATALOG}:
+        raise ValueError("Paquete fuera del catálogo")
+    rc,out=runner(["apt-cache","show","--no-all-versions",package])
+    fields={}
+    allowed={"Package","Version","Architecture","Installed-Size","Size","Homepage","Description","Description-en","Section"}
+    if rc==0:
+        for line in out.splitlines():
+            if not line.strip(): break
+            if ":" in line and not line.startswith((" ","\t")):
+                key,value=line.split(":",1)
+                if key in allowed: fields[key]=value.strip()
+    return {"package":package,"metadata":fields,"source":"local-apt-cache","license":None,"hardware_requirements":None}
 def collect(runner=query):
-    return {"schema":"fp360.software-catalog.v1","source":"local-apt-cache","entries":[{"package":p,"name":n,"category":c,**inspect(p,runner)} for p,n,c in CATALOG],"applied":False}
+    return {"schema":"fp360.software-catalog.v1","source":"local-apt-cache","entries":[{"package":p,"name":n,"category":c,**inspect(p,runner),"details":details(p,runner)} for p,n,c in CATALOG],"applied":False}
 if __name__=="__main__":
     print(json.dumps(collect(),ensure_ascii=False,indent=2))

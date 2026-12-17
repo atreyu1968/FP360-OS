@@ -21,6 +21,7 @@ class Center(Gtk.Window):
         super().__init__(title="FP360 Store")
         self.set_default_size(850,600)
         self.proc=None
+        self.entries={}
         self.generation=0
         box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
         box.set_border_width(12)
@@ -52,6 +53,7 @@ class Center(Gtk.Window):
             self.tree.append_column(Gtk.TreeViewColumn(label,Gtk.CellRendererText(),text=i))
         scroll=Gtk.ScrolledWindow()
         scroll.add(self.tree)
+        self.tree.get_selection().connect("changed",self.show_details)
         box.pack_start(scroll,True,True,0)
         buttons=Gtk.Box(spacing=8)
         box.pack_start(buttons,False,False,0)
@@ -67,6 +69,16 @@ class Center(Gtk.Window):
         scroll2.add(self.output)
         box.pack_start(scroll2,True,True,0)
         self.connect("destroy",self.close_center)
+    def show_details(self,selection):
+        model,it=selection.get_selected()
+        if it is None: return
+        entry=self.entries.get(model[it][0],{})
+        fields=entry.get("details",{}).get("metadata",{})
+        lines=[entry.get("name",model[it][0]),"Paquete: "+model[it][0],"Instalada: "+model[it][3],"Candidata: "+model[it][4]]
+        for key,label in [("Description","Descripción"),("Description-en","Descripción (inglés)"),("Architecture","Arquitectura"),("Installed-Size","Tamaño instalado (KiB, sin dependencias)"),("Size","Descarga (bytes, sin dependencias)"),("Homepage","Web declarada"),("Section","Sección")]:
+            if key in fields: lines.append(label+": "+fields[key])
+        lines.extend(["Fuente: índice APT local; origen de confianza no verificado aquí.","Licencia y requisitos de hardware: pendientes de verificación."])
+        self.output.get_buffer().set_text("\n".join(lines))
     def visible(self,model,it,*args):
         p,n,c,installed,candidate=model[it]
         term=self.search.get_text().strip().casefold()
@@ -106,6 +118,7 @@ class Center(Gtk.Window):
             ok,out,err=proc.communicate_utf8_finish(result)
             if kind=="catalog" and ok and proc.get_successful():
                 data=json.loads(out)
+                self.entries={e["package"]:e for e in data["entries"]}
                 self.store.clear()
                 for e in data["entries"]:
                     self.store.append([e["package"],e["name"],e["category"],e["installed_version"] or "—",e["candidate_version"] or "—"])

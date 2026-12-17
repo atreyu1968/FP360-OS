@@ -27,6 +27,9 @@ w.search.set_text("gimp")
 w.filtered.refilter()
 assert len(w.filtered)==1
 assert w.filtered[0][0]=="gimp"
+w.tree.get_selection().select_path(0)
+buf=w.output.get_buffer()
+assert "Paquete: gimp" in buf.get_text(buf.get_start_iter(),buf.get_end_iter(),True)
 w.search.set_text("no-such-fp360-application")
 w.filtered.refilter()
 assert len(w.filtered)==0
