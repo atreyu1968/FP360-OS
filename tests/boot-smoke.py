@@ -38,6 +38,29 @@ def screenshot(sockpath, destination):
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"Screenshot unavailable: {exc}")
 
+def select_live(sockpath):
+    # The default menu entry is Live system. Send Enter once after firmware startup.
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(10)
+        s.connect(str(sockpath))
+        with s.makefile("rwb") as stream:
+            stream.readline()
+            for request in [
+                {"execute":"qmp_capabilities","id":1},
+                {"execute":"send-key","arguments":{"keys":[{"type":"qcode","data":"ret"}]},"id":2},
+            ]:
+                stream.write((json.dumps(request)+"\n").encode())
+                stream.flush()
+                while True:
+                    raw=stream.readline()
+                    if not raw:
+                        raise RuntimeError("QMP closed")
+                    reply=json.loads(raw)
+                    if reply.get("id")==request["id"]:
+                        if "error" in reply:
+                            raise RuntimeError(str(reply["error"]))
+                        break
+
 def run(iso, out, firmware, timeout):
     serial = out / f"{firmware}.serial.log"
     serial.write_bytes(b"")
@@ -65,6 +88,12 @@ def run(iso, out, firmware, timeout):
         with error.open("wb") as log:
             proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
             try:
+                # Alpha.4 screenshots show both boot menus waiting for Enter.
+                time.sleep(45 if acceleration == "tcg" else 15)
+                if proc.poll() is None:
+                    screenshot(qmp, out / f"{firmware}-before-selection.ppm")
+                    select_live(qmp)
+                    print(f"{firmware}: sent Enter to default Live menu entry", flush=True)
                 while time.monotonic() - start < timeout:
                     data = serial.read_bytes()
                     if READY in data:
@@ -95,7 +124,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("iso", type=Path)
     parser.add_argument("--out", type=Path, default=Path("boot-evidence"))
-    parser.add_argument("--timeout", type=int, default=480)
+    parser.add_argument("--timeout", type=int, default=720)
     args = parser.parse_args()
     iso = args.iso.resolve(strict=True)
     if not iso.is_file():

@@ -1,5 +1,12 @@
 # Historial de desarrollo
 
+## 0.1.0-alpha.5
+- Alpha.4: ISO construida; ambas capturas QEMU muestran el menú de arranque Live de Debian esperando interacción. Timeout de 480 segundos en ambos modos.
+- El test envía Intro por QMP tras esperar al firmware y conserva captura previa a la selección.
+- Se amplía el límite a 720 segundos por VM para emulación TCG.
+- La selección temporizada es una hipótesis de corrección que debe verificarse; no certifica el arranque.
+- Diagnóstico de hardware independiente: pruebas CI superadas (run 50052447102).
+
 ## 0.1.0-alpha.4 — 2026-12-17
 - Alpha.2 (run 50046702933) y Alpha.3 (run 50047196620): ISO generadas y subidas correctamente.
 - Alpha.3: el test QEMU abortó antes de iniciar la VM por PermissionError al crear dist/boot-tests, directorio padre creado por root dentro del contenedor.
