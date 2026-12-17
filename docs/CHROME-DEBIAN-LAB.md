@@ -1,0 +1,2 @@
+# Laboratorio Chrome Debian 13
+CI instala Chrome en contenedor desechable, sin montar directorios de escritura del repositorio ni publicar binarios. Comprueba actualización APT estricta, simulación sin eliminaciones, instalación, versión y actualización posterior. Registra fuentes APT tras scripts del proveedor. No prueba navegación gráfica ni sandbox; no se ejecuta Chrome como root para navegar. No habilita instalación en FP360 Store. Resultado pendiente.

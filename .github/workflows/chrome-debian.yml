@@ -1,0 +1,36 @@
+name: Chrome Debian 13 installation lab
+on:
+  push:
+    paths:
+      - tools/chrome-repo-stage.sh
+      - .github/workflows/chrome-debian.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify repository and install in disposable container
+        run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends ca-certificates curl gnupg
+            stage=$(mktemp -d)
+            bash /src/tools/chrome-repo-stage.sh "$stage"
+            cp -a "$stage/etc/apt/." /etc/apt/
+            apt-get -o APT::Update::Error-Mode=any update
+            apt-cache policy google-chrome-stable
+            apt-get -s --no-remove install google-chrome-stable
+            apt-get -y --no-remove install google-chrome-stable
+            dpkg-query -W google-chrome-stable
+            google-chrome-stable --version
+            echo "Repository files after installation:"
+            find /etc/apt/sources.list.d -maxdepth 1 -type f -print -exec cat {} \;
+            apt-get -o APT::Update::Error-Mode=any update
+          '
