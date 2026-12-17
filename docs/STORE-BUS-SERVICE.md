@@ -1,0 +1,2 @@
+# Servicio D-Bus de laboratorio
+Expone exclusivamente InstallationEnabled (false) y CheckInstallAuthorization sin argumentos de identidad. El remitente procede de sender_keyword de dbus-python. Descriptor del bus propuesto, no instalado ni activado. Dependencias python3-dbus y python3-gi. Consulta síncrona puede bloquear el bucle durante autenticación: pendiente diseño asíncrono y límites antes de despliegue. Pruebas estructurales, no autenticación real. No instala paquetes.

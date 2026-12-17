@@ -1,0 +1,16 @@
+name: Store D-Bus service structure checks
+on:
+  push:
+    paths:
+      - tools/store-bus-service.py
+      - security/org.fp360.Store.conf
+      - quality/test_store_bus_service.py
+      - .github/workflows/store-bus-service.yml
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_bus_service.py
