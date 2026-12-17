@@ -20,9 +20,12 @@ lb config --mode debian --distribution trixie --architecture amd64 \
   --apt-recommends false --security true --updates true \
   --bootappend-live "boot=live components locales=es_ES.UTF-8 keyboard-layouts=es timezone=Atlantic/Canary" \
   --bootappend-install "locale=es_ES.UTF-8 keyboard-configuration/xkb-keymap=es time/zone=Atlantic/Canary" \
-  --iso-application "FP360 OS Education Linux" --iso-publisher "FP360 OS" \
+  --iso-application "FP360 OS" --iso-publisher "FP360 OS" \
   --iso-volume "FP360_OS_0_1" --firmware-chroot true --firmware-binary true
 cp -a "$root/live/config/." config/
+bash "$root/branding/stage-login.sh" config/includes.chroot
+install -Dm644 "$root/branding/palette.json" config/includes.chroot/usr/share/fp360/branding/palette.json
+install -Dm644 "$root/branding/fp360.css" config/includes.chroot/usr/share/fp360/branding/fp360.css
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
 # Build the native tools from the same checked-out source as the ISO.
 bash "$root/packaging/build-tools.sh" 0.1.0~alpha9
@@ -43,6 +46,9 @@ for pkg in user-setup live-config live-config-systemd lightdm xfce4-session; do
   dpkg-query --admindir="$verify" -W -f='${Status}\n' "$pkg" | grep -Fx 'install ok installed'
 done
 unsquashfs -cat "$verify/filesystem.squashfs" usr/share/fp360-tools/software-center.py > /dev/null
+for asset in usr/share/backgrounds/fp360/fp360-corporate.svg etc/lightdm/lightdm-gtk-greeter.conf.d/60-fp360-brand.conf usr/share/fp360/branding/palette.json usr/share/fp360/branding/fp360.css; do
+  unsquashfs -cat "$verify/filesystem.squashfs" "$asset" > /dev/null
+done
 rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"
 manifests=(*.packages)

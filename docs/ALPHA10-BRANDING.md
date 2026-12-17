@@ -1,0 +1,2 @@
+# Alpha.10 — primera integración corporativa
+Integra fondo provisional para LightDM, configuración greeter, paleta y CSS en la imagen. Verifica existencia dentro del squashfs real. CSS no aplicado a aplicaciones aún. Fondo de escritorio XFCE y menú pendientes de comprobar rutas e ID. Plymouth no activado. PNG original aprobado pendiente de incorporación. Cambia metadato ISO a FP360 OS. La compilación y prueba Live no certifican instalación permanente ni apariencia visual.
