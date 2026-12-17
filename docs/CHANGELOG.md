@@ -1,7 +1,7 @@
 # Historial de desarrollo
 
 ## 0.1.0-alpha.5
-- Alpha.4: ISO construida; ambas capturas QEMU muestran el menú de arranque Live de Debian esperando interacción. Timeout de 480 segundos en ambos modos.
+- Alpha.4: ISO construida; timeout de 480 segundos en ambos modos. La hipótesis de menú esperando interacción no fue verificada mediante inspección de capturas.
 - El test envía Intro por QMP tras esperar al firmware y conserva captura previa a la selección.
 - Se amplía el límite a 720 segundos por VM para emulación TCG.
 - La selección temporizada es una hipótesis de corrección que debe verificarse; no certifica el arranque.
@@ -39,3 +39,10 @@
 
 ## 0.1.0-alpha.7
 Verify FP360 Tools alpha4 directly inside ISO squashfs before publishing; avoid dependence on cleaned chroot. ISO builds triggered by explicit build/config/version changes or manual dispatch, not every tools-only commit. Profile-specific concurrency. Boot validation remains pending.
+
+## 0.1.0-alpha.9
+- Evidencia Alpha.8: LightDM y Xorg activos, greeter funcional, error `Can't login unknown user 'user'`.
+- `user-setup` faltaba en la lista explícita de paquetes. Debian Live lo recomienda para autologin cuando se desactivan Recommends.
+- Se añade `user-setup` y se comprueba su instalación real dentro de SquashFS junto con los paquetes de sesión.
+- Se conserva el mecanismo estándar Debian Live; no se crean cuentas persistentes ni se modifican permisos PAM.
+- Pendiente validar arranque BIOS y UEFI de Alpha.9.

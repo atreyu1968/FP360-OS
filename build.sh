@@ -38,6 +38,10 @@ verify="$(mktemp -d "$work/verify.XXXXXXXX")"
 xorriso -osirrox on -indev "${images[0]}" -extract /live/filesystem.squashfs "$verify/filesystem.squashfs"
 unsquashfs -cat "$verify/filesystem.squashfs" var/lib/dpkg/status > "$verify/status"
 dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha9'
+# Live autologin requires user-setup even when APT Recommends are disabled.
+for pkg in user-setup live-config live-config-systemd lightdm xfce4-session; do
+  dpkg-query --admindir="$verify" -W -f='${Status}\n' "$pkg" | grep -Fx 'install ok installed'
+done
 unsquashfs -cat "$verify/filesystem.squashfs" usr/share/fp360-tools/software-center.py > /dev/null
 rm -rf "$verify"
 cp "${images[0]}" "$root/dist/$name.iso"
