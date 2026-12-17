@@ -24,13 +24,11 @@ lb config --mode debian --distribution trixie --architecture amd64 \
   --iso-volume "FP360_OS_0_1" --firmware-chroot true --firmware-binary true
 cp -a "$root/live/config/." config/
 bash "$root/branding/stage-login.sh" config/includes.chroot
-install -Dm644 "$root/branding/palette.json" config/includes.chroot/usr/share/fp360/branding/palette.json
-install -Dm644 "$root/branding/fp360.css" config/includes.chroot/usr/share/fp360/branding/fp360.css
 cp "$root/profiles/$profile.list.chroot" config/package-lists/profile.list.chroot
 # Build the native tools from the same checked-out source as the ISO.
-bash "$root/packaging/build-tools.sh" 0.1.0~alpha9
+bash "$root/packaging/build-tools.sh" 0.1.0~alpha10
 mkdir -p config/packages.chroot
-install -m 644 "$root/packages/fp360-tools_0.1.0~alpha9_all.deb" config/packages.chroot/
+install -m 644 "$root/packages/fp360-tools_0.1.0~alpha10_all.deb" config/packages.chroot/
 lb build 2>&1 | tee "$root/dist/build-$profile.log"
 shopt -s nullglob
 images=(*.iso)
@@ -40,7 +38,7 @@ name="FP360-OS-$version-$profile-amd64"
 verify="$(mktemp -d "$work/verify.XXXXXXXX")"
 xorriso -osirrox on -indev "${images[0]}" -extract /live/filesystem.squashfs "$verify/filesystem.squashfs"
 unsquashfs -cat "$verify/filesystem.squashfs" var/lib/dpkg/status > "$verify/status"
-dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha9'
+dpkg-query --admindir="$verify" -W -f='${Status} ${Version}\n' fp360-tools | grep -Fx 'install ok installed 0.1.0~alpha10'
 # Live autologin requires user-setup even when APT Recommends are disabled.
 for pkg in user-setup live-config live-config-systemd lightdm xfce4-session; do
   dpkg-query --admindir="$verify" -W -f='${Status}\n' "$pkg" | grep -Fx 'install ok installed'
