@@ -1,0 +1,22 @@
+name: ISO integrity verifier
+on:
+  push:
+    paths:
+      - tools/verify-iso.py
+      - quality/test_verify_iso.py
+      - .github/workflows/verify-iso.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_verify_iso.py
+      - run: |
+          printf 'fixture' > test.iso
+          sha256sum test.iso > test.sha256
+          python3 tools/verify-iso.py test.iso test.sha256
+          printf 'modified' >> test.iso
+          if python3 tools/verify-iso.py test.iso test.sha256; then exit 1; fi
