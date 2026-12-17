@@ -1,0 +1,26 @@
+name: Store installation plan checks
+on:
+  push:
+    paths:
+      - tools/store-install-plan.py
+      - tools/software-catalog.py
+      - quality/test_store_install_plan.py
+      - .github/workflows/store-install-plan.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_install_plan.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y python3
+            dpkg-query -W > /tmp/before
+            python3 /src/tools/store-install-plan.py libreoffice-writer
+            dpkg-query -W > /tmp/after
+            cmp /tmp/before /tmp/after
+          '
