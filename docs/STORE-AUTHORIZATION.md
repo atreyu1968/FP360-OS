@@ -1,0 +1,2 @@
+# Cliente de autorización 0.9
+Sonda de solo lectura para el usuario actual, con PID, instante de inicio y UID. No solicita interacción, no ejecuta transacciones, rechaza root y no habilita instalaciones. El resultado es informativo y no sustituye la autorización de cada transacción por PackageKit. Prueba de política Debian superada en CI 50161099419. Integración GTK y pruebas de sesión gráfica pendientes. No incluido todavía en DEB.

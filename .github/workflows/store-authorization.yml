@@ -1,0 +1,17 @@
+name: Store authorization client checks
+on:
+  push:
+    paths:
+      - tools/store-authorization.py
+      - quality/test_store_authorization.py
+      - .github/workflows/store-authorization.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_authorization.py
+      - run: python3 tools/store-authorization.py
