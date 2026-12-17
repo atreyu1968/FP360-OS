@@ -1,0 +1,2 @@
+# Registro de autorizaciones
+El servicio emite un evento JSON por consulta mediante logging a stderr, con estado y installation_enabled=false. No incluye credenciales, nombre de usuario, paquete ni identificador de sesión. En futuro servicio systemd stderr se recogerá mediante journald; persistencia, retención y acceso administrativo dependen de configuración aún pendiente. No es historial de instalaciones ni registro persistente certificado. No habilita operaciones privilegiadas.

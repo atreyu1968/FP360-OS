@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 import dbus
+import logging
+import json
 import dbus.service
 from dbus.mainloop.glib import DBusGMainLoop
 from gi.repository import GLib
@@ -13,11 +15,18 @@ NAME="org.fp360.Store"
 class Service(dbus.service.Object):
     @dbus.service.method(NAME,in_signature="",out_signature="b",sender_keyword="sender")
     def CheckInstallAuthorization(self,sender=None):
-        return auth.authorize(str(sender),auth.check_polkit)
+        result=auth.review_authorization(str(sender))
+        logging.getLogger("fp360.store").info(json.dumps({
+            "event":"install-authorization-check",
+            "state":result["state"],
+            "installation_enabled":False
+        },separators=(",",":")))
+        return result["authorized"]
     @dbus.service.method(NAME,in_signature="",out_signature="b")
     def InstallationEnabled(self):
         return False
 def main():
+    logging.basicConfig(level=logging.INFO,format='%(name)s %(message)s')
     DBusGMainLoop(set_as_default=True)
     bus=dbus.SystemBus()
     name=dbus.service.BusName(NAME,bus=bus,do_not_queue=True)
