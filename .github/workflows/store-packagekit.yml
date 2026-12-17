@@ -1,0 +1,23 @@
+name: Store PackageKit capability checks
+on:
+  push:
+    paths:
+      - tools/store-packagekit.py
+      - quality/test_store_packagekit.py
+      - .github/workflows/store-packagekit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3-gi gir1.2-glib-2.0
+            cd /src
+            /usr/bin/python3 -m unittest discover -s quality -p test_store_packagekit.py
+            /usr/bin/python3 tools/store-packagekit.py
+          '

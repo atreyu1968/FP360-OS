@@ -1,0 +1,2 @@
+# PackageKit: comprobación de capacidades
+Sonda D-Bus de solo lectura, sin iniciar automáticamente el servicio. Detecta servicio activo, backend, versión, roles y bloqueo si están disponibles. No crea transacciones, no modifica políticas Polkit y no solicita privilegios. Un servicio inactivo no implica que PackageKit no esté instalado. Pruebas simuladas y entorno sin servicio; pendiente ensayo con daemon real, resolución de identificadores, comprobación de origen y autorización administrativa. No integrado en DEB todavía.
