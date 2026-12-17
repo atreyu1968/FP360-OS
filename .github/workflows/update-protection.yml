@@ -1,0 +1,16 @@
+name: Protected package policy checks
+on:
+  push:
+    paths:
+      - tools/update-protection.py
+      - quality/test_update_protection.py
+      - .github/workflows/update-protection.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_update_protection.py

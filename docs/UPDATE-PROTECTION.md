@@ -1,0 +1,2 @@
+# Protección de paquetes
+Evaluador de solo lectura para planes de update-plan.py. Lista base de componentes esenciales y --protect repetible para nombres adicionales. Normaliza sufijo de arquitectura. Rechaza cualquier eliminación, incluso no protegida, y distingue componentes esenciales. No bloquea APT ni PackageKit a nivel de sistema; no constituye control privilegiado ni política de producción. No se integra aún en Store. Pruebas pendientes.
