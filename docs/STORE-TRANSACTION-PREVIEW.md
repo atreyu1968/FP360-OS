@@ -1,0 +1,2 @@
+# Vista previa de transacción
+Genera un plan APT nuevo, valida identidad y esquema, rechaza operaciones distintas de Inst/Conf y calcula SHA256 del paquete y cambios. El digest identifica la vista previa, no es firma ni garantía de equivalencia con PackageKit. No instala ni autoriza. Pendiente integración gráfica y comprobación de equivalencia con transacción real. Pruebas unitarias y Debian desechable sin cambios de inventario.

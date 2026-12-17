@@ -1,0 +1,25 @@
+name: Store transaction preview checks
+on:
+  push:
+    paths:
+      - tools/store-transaction-preview.py
+      - quality/test_store_transaction_preview.py
+      - .github/workflows/store-transaction-preview.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_store_transaction_preview.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3
+            dpkg-query -W >/tmp/before
+            python3 /src/tools/store-transaction-preview.py libreoffice-writer
+            dpkg-query -W >/tmp/after
+            cmp /tmp/before /tmp/after
+          '
