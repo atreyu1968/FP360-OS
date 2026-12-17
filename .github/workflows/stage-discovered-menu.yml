@@ -1,0 +1,20 @@
+name: Stage discovered XFCE menu
+on:
+  push:
+    paths:
+      - branding/xfce/**
+      - quality/test_stage_discovered_menu.py
+      - .github/workflows/stage-discovered-menu.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_stage_discovered_menu.py
+      - run: |
+          stage=$(mktemp -d)
+          cp -a live/config/includes.chroot/. "$stage/"
+          python3 branding/xfce/stage-discovered-menu.py "$stage"
