@@ -1,0 +1,9 @@
+/* FP360 OS v1.0 — GTK3 palette, proposed implementation */
+@define-color fp360_navy #062B50;
+@define-color fp360_blue #007BC4;
+@define-color fp360_cyan #00BCE8;
+@define-color fp360_white #FFFFFF;
+.fp360-header { background-color: @fp360_navy; color: @fp360_white; padding: 12px; }
+.fp360-primary { background-image: none; background-color: @fp360_blue; color: @fp360_white; }
+.fp360-primary:hover { background-color: @fp360_navy; }
+.fp360-primary:focus { outline: 2px solid @fp360_cyan; }

@@ -1,0 +1,14 @@
+{
+  "schema": "fp360.brand.v1",
+  "name": "FP360 OS",
+  "status": "approved-concept",
+  "colors": {
+    "navy": "#062B50",
+    "blue": "#007BC4",
+    "cyan": "#00BCE8",
+    "white": "#FFFFFF",
+    "penguinYellow": "#FFBD24"
+  },
+  "locale": "es-ES",
+  "tagline": null
+}
