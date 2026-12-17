@@ -1,0 +1,41 @@
+name: Test signed APT repository
+on:
+  push:
+    branches: [main]
+    paths: ['packaging/**', 'tools/**', '.github/workflows/repository-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg
+      - run: bash packaging/build-tools.sh
+      - name: Generate disposable CI key and signed repository
+        run: |
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          gpg --batch --passphrase '' --quick-generate-key 'FP360 CI ONLY' ed25519 sign 1d
+          key=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr"{print $10;exit}')
+          bash packaging/build-repository.sh packages test-repository "$key"
+      - name: Verify APT trust and install in Debian 13
+        run: |
+          docker run --rm -v "$PWD/test-repository:/repo:ro" debian:13 bash -ec '
+            apt-get update
+            install -m 644 /repo/fp360-archive-keyring.gpg /usr/share/keyrings/fp360-test.gpg
+            echo "deb [signed-by=/usr/share/keyrings/fp360-test.gpg] file:/repo trixie main" > /etc/apt/sources.list.d/fp360-test.list
+            apt-get update
+            apt-get install -y --no-install-recommends fp360-tools
+            fp360-hardware --sample 0.1
+            dpkg-query -W fp360-tools
+            rm /usr/share/keyrings/fp360-test.gpg
+            if apt-get update -o APT::Update::Error-Mode=any; then
+              echo "Unexpected acceptance without trusted key"; exit 1
+            fi
+          '
