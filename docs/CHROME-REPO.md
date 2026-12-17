@@ -1,0 +1,2 @@
+# Repositorio Chrome
+Huella primaria activa publicada por Google: EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796 (https://www.google.com/linuxrepositories/, consultado 17/12/2026). Exportar solo esa clave y sus subclaves. Preparación en directorio vacío de laboratorio, no instalar en host. Pendiente comprobar apt update firmado en Debian 13, rotación y cambios de repositorio realizados por scripts del paquete Chrome. No habilitar instalación todavía.

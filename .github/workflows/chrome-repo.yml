@@ -1,0 +1,21 @@
+name: Chrome official repository staging
+on:
+  push:
+    paths:
+      - tools/chrome-repo-stage.sh
+      - .github/workflows/chrome-repo.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash -n tools/chrome-repo-stage.sh
+          stage=$(mktemp -d)
+          bash tools/chrome-repo-stage.sh "$stage"
+          test -s "$stage/etc/apt/keyrings/fp360-google.gpg"
+          grep -Fx 'Signed-By: /etc/apt/keyrings/fp360-google.gpg' "$stage/etc/apt/sources.list.d/fp360-google.sources"
+          if bash tools/chrome-repo-stage.sh "$stage"; then exit 1; fi
