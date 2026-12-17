@@ -1,0 +1,26 @@
+name: Conservative APT upgrade simulation
+on:
+  push:
+    paths:
+      - tools/update-plan.py
+      - quality/test_update_plan.py
+      - .github/workflows/update-plan.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s quality -p test_update_plan.py
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" debian:13 bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends python3
+            dpkg-query -W > /tmp/before
+            python3 /src/tools/update-plan.py > /tmp/plan.json
+            python3 -c "import json; d=json.load(open(\"/tmp/plan.json\")); assert d[\"simulation_ok\"] and not d[\"applied\"] and not d[\"removals\"]"
+            dpkg-query -W > /tmp/after
+            cmp /tmp/before /tmp/after
+          '

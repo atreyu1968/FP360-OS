@@ -1,0 +1,2 @@
+# Simulación conservadora
+python3 tools/update-plan.py usa apt-get -s --no-remove upgrade. No instala ni refresca índices. Registra acciones Inst/Conf/Remv/Purg y salida original, rechaza errores y eliminaciones. Puede retener paquetes que requieren nuevas dependencias; no equivale a full-upgrade. La simulación no garantiza éxito futuro, no autoriza transacciones y no verifica procedencia de todos los paquetes. Pruebas simuladas y Debian 13 pendientes.
