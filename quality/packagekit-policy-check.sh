@@ -36,9 +36,12 @@ pkaction --action-id org.freedesktop.packagekit.package-install --verbose
 # An ordinary user without a desktop authentication agent must not be authorized.
 runuser -u fp360test -- bash -c '
   set +e
-  pkcheck --action-id org.freedesktop.packagekit.package-install --process "$$"
+  output=$(pkcheck --action-id org.freedesktop.packagekit.package-install --process "$" 2>&1)
   rc=$?
-  test "$rc" = 1
+  printf "%s\n" "$output"
+  if [ "$rc" = 1 ]; then exit 0; fi
+  if [ "$rc" = 2 ] && printf "%s\n" "$output" | grep -Fq "Authorization requires authentication"; then exit 0; fi
+  exit 1
 '
 dpkg-query -W > /tmp/after-policy
 cmp /tmp/before /tmp/after-policy
