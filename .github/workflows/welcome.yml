@@ -1,0 +1,43 @@
+name: Welcome prototype checks
+on:
+  push:
+    branches: [main]
+    paths: ['tools/welcome.py', 'tools/hardware-report.py', '.github/workflows/welcome.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-3.0 xvfb xauth
+      - run: /usr/bin/python3 -m py_compile tools/welcome.py
+      - name: GTK smoke test
+        run: |
+          xvfb-run -a /usr/bin/python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "tools")
+          from welcome import Welcome, Gtk, GLib
+          w = Welcome()
+          w.show_all()
+          w.diagnose(w.diagnostic)
+          def verify():
+              assert w.diagnostic.get_sensitive()
+              assert "Perfil recomendado:" in w.status.get_text(), w.status.get_text()
+              Gtk.main_quit()
+              return False
+          # Exit explicitly on failure: GTK callback exceptions otherwise do not fail the process.
+          def check():
+              try:
+                  return verify()
+              except Exception:
+                  import traceback, os
+                  traceback.print_exc()
+                  os._exit(1)
+          GLib.timeout_add_seconds(8, check)
+          Gtk.main()
+          PY
