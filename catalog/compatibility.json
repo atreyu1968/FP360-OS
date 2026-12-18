@@ -51,6 +51,37 @@
             }
           ]
         }
+      },
+      "candidate_security": {
+        "commit": "6c2aacdbb5da1c4c95d44292083fafa766f99ea9",
+        "audit_run": 50190496612,
+        "npm_findings": 0,
+        "tests_passed": 90,
+        "deb_run": 50190496534,
+        "memory_run": 50190638689,
+        "accepted": false
+      }
+    },
+    {
+      "id": "erp360",
+      "version": "0.11.0-beta.2",
+      "repository": "atreyu1968/Erp360",
+      "checks": {
+        "build": "pending",
+        "install": "pending",
+        "remove": "pending",
+        "graphical": "pending",
+        "functional": "pending",
+        "persistence": "pending",
+        "performance": "pending",
+        "distribution": "pending"
+      },
+      "evidence": {},
+      "pilot_evidence": {
+        "server": 50187770135,
+        "service_lifecycle": 50189639708,
+        "environment": "GitHub Linux runner; server smoke also Debian 13 container",
+        "schema": 112
       }
     }
   ]
