@@ -1,0 +1,2 @@
+# Alpha 14
+CI 50185904451: compilación, BIOS y UEFI superados. Artefacto 17178011786, ZIP SHA256 c75cb91640ba591d12c63ce379b163b479f90b735d8d9c2712b757ffdf634f13. Caduca 2026-12-31T23:56:40Z. Pendientes instalación permanente, rendimiento físico y Chrome gráfico. ERP360 diagnóstico CI 50188954957 superado (pruebas simuladas). Motor Editorial desglose CI 50188619331: mediana 431.443 MiB, WebKit renderizado 285496 KiB en segunda muestra. No confundir con consumo total del sistema.

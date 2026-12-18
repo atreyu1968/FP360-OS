@@ -31,7 +31,26 @@
         "median_mib": 430.0693359375,
         "target_mib": 250,
         "environment": "Debian 13 container, Xvfb, 4 GiB limit, 2 CPU quota",
-        "target_met": false
+        "target_met": false,
+        "breakdown": {
+          "run": 50188619331,
+          "median_mib": 431.443359375,
+          "sample_pss_kib": 441798,
+          "processes": [
+            {
+              "name": "motor-editorial",
+              "pss_kib": 107173
+            },
+            {
+              "name": "WebKitNetworkPr",
+              "pss_kib": 49129
+            },
+            {
+              "name": "WebKitWebProces",
+              "pss_kib": 285496
+            }
+          ]
+        }
       }
     }
   ]
