@@ -19,6 +19,19 @@
         "build": 50146665073,
         "install": 50186612249,
         "graphical": 50187026831
+      },
+      "performance_evidence": {
+        "run": 50187610847,
+        "review": 50188178815,
+        "pss_kib": [
+          440394,
+          440391,
+          440374
+        ],
+        "median_mib": 430.0693359375,
+        "target_mib": 250,
+        "environment": "Debian 13 container, Xvfb, 4 GiB limit, 2 CPU quota",
+        "target_met": false
       }
     }
   ]

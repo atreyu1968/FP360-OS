@@ -1,0 +1,2 @@
+# Motor Editorial 0.27.2 — memoria de referencia
+Prueba 50187610847, auditoría 50188178815. Tres procesos, PSS 440394, 440391 y 440374 KiB; mediana 430.0693359375 MiB. Objetivo 250 MiB no alcanzado. Contenedor Debian 13 con Xvfb, límite 4 GiB y cuota 2 CPU. No equivale a consumo total del sistema ni incluye servicios externos al árbol. Próximo paso: desglose PSS por proceso, perfil de frontend y carga de trabajo real. No desactivar sandbox ni seguridad WebKit. Rendimiento pendiente de aceptación física y funcional.
